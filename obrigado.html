@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Pedido confirmado — Pro Patch BR</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="config.js"></script><script src="pixel.js"></script>
+<script>
+/* Purchase: o atendente manda este link depois do Pix (ou o checkout redireciona pra cá).
+   Ex.: obrigado.html?v=229&p=FC27-completo-combo&id=PEDIDO123  — o id evita contar a mesma compra 2x. */
+(function(){
+  var q = new URLSearchParams(location.search), v = parseFloat((q.get('v')||'0').replace(',','.')), id = q.get('id') || '';
+  var chave = 'pp_compra_' + (id || (q.get('p')+'_'+v));
+  try { if (localStorage.getItem(chave)) return; localStorage.setItem(chave, '1'); } catch(e) {}
+  if (v > 0) fbq('track', 'Purchase', {value: v, currency: 'BRL', content_name: q.get('p') || 'patch'}, id ? {eventID: id} : {});
+})();
+</script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 0%,rgba(30,242,122,.18),transparent 70%),#06080b;color:#eef2f7;font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px}
+.ok{width:84px;height:84px;border-radius:50%;background:#1ef27a;display:grid;place-items:center;margin:0 auto 22px;font-size:44px;color:#06080b;box-shadow:0 0 0 12px rgba(30,242,122,.15)}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,10vw,60px);line-height:1;margin:0 0 12px}
+h1 span{color:#1ef27a} p{color:#c6cfdb;max-width:420px;margin:0 auto 26px;font-size:16px}
+a{display:inline-block;background:#1ef27a;color:#03140a;font-weight:800;padding:16px 26px;border-radius:14px;text-decoration:none}
+</style></head>
+<body><div><div class="ok">✓</div><h1>Pedido <span>confirmado!</span></h1>
+<p>Já estamos preparando o seu time. Qualquer dúvida, é só chamar no WhatsApp: a gente te acompanha até a primeira partida.</p>
+<a id="w" href="#">Falar no WhatsApp</a></div>
+<script>document.getElementById('w').href='https://wa.me/'+WHATS+'?text='+encodeURIComponent('Oi! Acabei de pagar meu pedido 🙌');</script>
+</body></html>

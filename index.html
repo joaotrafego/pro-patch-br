@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pro Patch BR — Brasileirão no seu EA FC</title>
+<meta name="description" content="Patch Brasileirão para EA FC 25, 26 e 27 no PlayStation e no PC. Times, uniformes, faces e campeonatos brasileiros. Atendimento pelo WhatsApp.">
+<meta name="theme-color" content="#06080b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="pixel.js"></script>
+<style>
+:root{
+  --bg:#06080b; --bg2:#0c1016; --card:#11161e; --line:#1e2632;
+  --txt:#eef2f7; --mut:#93a0b2;
+  --g:#1ef27a; --g2:#00c853; --y:#ffd400; --red:#ff4d5e;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.95}
+.hl{color:var(--g)} .hy{color:var(--y)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor}
+section{padding:72px 0}
+h2.disp{font-size:clamp(38px,7vw,64px);margin:12px 0 14px}
+.lead{color:var(--mut);font-size:17px;max-width:620px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 26px;border-radius:14px;font-weight:800;font-size:16px;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-g{background:linear-gradient(180deg,var(--g),var(--g2));color:#03140a;box-shadow:0 10px 30px -8px rgba(30,242,122,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-g:hover{box-shadow:0 14px 40px -8px rgba(30,242,122,.8)}
+.btn-o{background:transparent;color:var(--txt);border:1.5px solid var(--line)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* barra topo */
+.top{background:var(--y);color:#141000;font-size:13px;font-weight:700;text-align:center;padding:9px 12px}
+.top b{font-weight:800}
+
+/* HERO */
+.hero{position:relative;padding:28px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(60% 50% at 70% 30%,rgba(30,242,122,.18),transparent 70%),radial-gradient(40% 40% at 10% 0%,rgba(255,212,0,.10),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:flex;flex-direction:column;gap:0}
+.htxt{display:contents}
+.o1{order:1}.o2{order:2;margin:26px 0 4px}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6;margin-top:22px}.o7{order:7}
+.hero h1{font-size:clamp(46px,12.5vw,96px)!important}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;margin-bottom:34px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--g),var(--y));display:grid;place-items:center;font-style:normal;color:#04140a;font-family:Anton;font-size:18px}
+.hero h1{font-size:clamp(50px,11vw,96px)}
+.hero h1 .stroke{color:transparent;-webkit-text-stroke:1.5px var(--txt)}
+.hero p.sub{margin:20px 0 26px;font-size:18px;color:#c9d2de;max-width:540px}
+.hero p.sub b{color:var(--txt)}
+.plat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13px;font-weight:700}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+.ctas{display:flex;flex-direction:column;gap:12px}
+.micro{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:13px;color:var(--mut)}
+.micro span::before{content:"✓ ";color:var(--g);font-weight:800}
+.phone{position:relative;justify-self:center;width:min(360px,74vw);aspect-ratio:720/1100;border-radius:34px;padding:8px;background:linear-gradient(160deg,#2a3240,#0b0e13);box-shadow:0 40px 90px -30px rgba(30,242,122,.45),0 0 0 1px #2b3442}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:27px}
+.phone .tag{position:absolute;left:-14px;bottom:56px;background:var(--y);color:#141000;font-weight:800;font-size:13px;padding:10px 14px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.phone .tag2{position:absolute;right:-12px;top:44px;background:#0b0f15;border:1px solid var(--line);font-weight:700;font-size:12px;padding:9px 12px;border-radius:12px;transform:rotate(3deg)}
+.phone .tag2 b{color:var(--g)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* faixa letreiro */
+.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0}
+.marquee div{display:flex;gap:44px;width:max-content;animation:mq 28s linear infinite}
+.marquee span{font-family:Anton;font-size:22px;text-transform:uppercase;color:#5f6b7c;white-space:nowrap}
+.marquee span b{color:var(--g);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* dor */
+.pain{display:grid;gap:14px;margin-top:30px}
+.pain .row{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.pain .x{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,77,94,.12);color:var(--red);font-weight:800}
+.pain .ok{background:rgba(30,242,122,.12);color:var(--g)}
+.pain b{display:block;margin-bottom:2px}
+.pain small{color:var(--mut);font-size:14px}
+
+/* o que vem */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:34px}
+.f{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);min-height:250px;display:flex;align-items:flex-end}
+.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform .6s}
+.f:hover img{transform:scale(1.05)}
+.f::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(6,8,11,.95))}
+.f div{position:relative;z-index:1;padding:16px}
+.f b{font-family:Anton;font-size:22px;text-transform:uppercase;display:block;line-height:1}
+.f small{color:#c1cad6;font-size:13px}
+.f.big{grid-column:span 2;min-height:300px}
+
+/* faces */
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:30px}
+.faces img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+
+/* galeria */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 14px;margin:30px -16px 0;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:64%;max-width:280px;scroll-snap-align:center;position:relative}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(6,8,11,.8);backdrop-filter:blur(6px);padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700}
+
+/* entrega */
+.deliver{display:grid;gap:28px;align-items:center}
+.vid{position:relative;width:min(320px,80vw);justify-self:center;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(255,212,0,.35)}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.vid button{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6));border:0;cursor:pointer;color:#fff}
+.vid button span{width:72px;height:72px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,212,0,.2)}
+.vid button svg{width:28px;height:28px;fill:#141000;margin-left:4px}
+.vid .cap{position:absolute;left:12px;right:12px;bottom:12px;font-size:13px;font-weight:700;pointer-events:none}
+.steps{display:grid;gap:12px;margin-top:22px}
+.step{display:flex;gap:16px;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.step .n{flex:none;font-family:Anton;font-size:34px;line-height:1;color:var(--g);width:34px}
+.step b{display:block}
+.step small{color:var(--mut);font-size:14px}
+
+/* ofertas */
+.offers{background:radial-gradient(80% 50% at 50% 0%,rgba(30,242,122,.10),transparent 70%),var(--bg2);border-block:1px solid var(--line)}
+.sel{display:grid;gap:12px;margin:28px 0 22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:5px;gap:5px}
+.seg button{border:0;background:transparent;color:var(--mut);font:700 14px Inter;padding:13px 8px;border-radius:10px;cursor:pointer;line-height:1.2}
+.seg button small{display:block;font-weight:500;font-size:11px;opacity:.8;margin-top:2px}
+.seg button.on{background:var(--txt);color:#06080b}
+.seg-l{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.cards{display:grid;gap:22px}
+.card.hot{order:-1}
+.card{position:relative;border-radius:22px;padding:24px 22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.card.hot{border:1.5px solid var(--g);background:linear-gradient(180deg,rgba(30,242,122,.09),var(--card) 45%);box-shadow:0 30px 80px -40px rgba(30,242,122,.6)}
+.badge{position:absolute;top:-12px;left:22px;background:var(--g);color:#03140a;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;letter-spacing:.04em}
+.card h3{font-family:Anton;font-size:40px;text-transform:uppercase;line-height:1}
+.card .v{color:var(--mut);font-size:14px;margin-top:4px}
+.price{display:flex;align-items:flex-start;gap:4px;margin:18px 0 4px}
+.price .cur{font-weight:700;margin-top:8px}
+.price .val{font-family:Anton;font-size:58px;line-height:1}
+.price .cts{font-weight:700;margin-top:8px}
+.pnote{font-size:13px;color:var(--mut);margin-bottom:18px}
+.card ul{list-style:none;display:grid;gap:9px;margin-bottom:22px;font-size:15px}
+.card li{display:flex;gap:10px}
+.card li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:6px;background:rgba(30,242,122,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231ef27a' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.card .btn{margin-top:auto;width:100%}
+.pay{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:22px;color:var(--mut);font-size:13px}
+
+/* comparativo */
+.cmp{margin-top:30px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cmp table{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{background:var(--card);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.cmp thead th.us{color:var(--g)}
+.cmp td.us{background:rgba(30,242,122,.06);color:var(--g);font-weight:800}
+.cmp td.no{color:#5d6878}
+.cmp tr:last-child td{border-bottom:0}
+
+/* faq */
+.faq{margin-top:28px;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+summary{list-style:none;cursor:pointer;padding:18px 28px 18px 0;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:14px;font-size:22px;color:var(--g);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--mut);font-size:15px}
+
+/* final */
+.final{text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background:url(assets/g-tifo.webp) center/cover;opacity:.16;filter:saturate(1.3)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(44px,9vw,84px)}
+.final .lead{margin:0 auto 28px}
+footer{padding:36px 0 120px;color:#5d6878;font-size:12px;text-align:center;border-top:1px solid var(--line)}
+footer p+p{margin-top:8px}
+
+/* barra fixa mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(6,8,11,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky div{flex:1;font-size:12px;color:var(--mut);line-height:1.3}
+.sticky div b{display:block;color:var(--txt);font-size:15px}
+.sticky .btn{padding:14px 18px;font-size:15px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+
+/* ===== times ===== */
+.clubs{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 14px;margin:26px -16px 0;scrollbar-width:none}
+.clubs::-webkit-scrollbar{display:none}
+.club{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:var(--mut);font:700 11px Inter;cursor:pointer;width:70px}
+.bdg{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:400 17px Anton;letter-spacing:.02em;color:#fff;background:linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);border:2px solid #2a3442;text-shadow:0 1px 4px rgba(0,0,0,.8);transition:transform .2s,box-shadow .2s,border-color .2s}
+.club:hover .bdg{transform:translateY(-3px)}
+.club.on{color:var(--txt)}
+.club.on .bdg{transform:scale(1.1);border-color:var(--g);box-shadow:0 0 0 4px rgba(30,242,122,.22)}
+.squad{position:relative;margin-top:10px;border-radius:24px;border:1px solid var(--line);padding:20px;display:grid;gap:22px;overflow:hidden;background:radial-gradient(90% 60% at 0% 0%,color-mix(in srgb,var(--c1) 30%,transparent),transparent 70%),linear-gradient(180deg,#0e1319,#0a0d12)}
+.squad::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 60px,transparent 60px 120px);pointer-events:none}
+.sq-side{position:relative}
+.sq-head{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.sq-head .bdg{width:66px;height:66px;font-size:21px}
+.sq-head h3{font:400 34px Anton;text-transform:uppercase;line-height:1}
+.sq-head small{color:var(--mut);font-size:12px}
+.bars{display:grid;gap:9px;margin-bottom:18px}
+.bar{display:grid;grid-template-columns:34px 1fr 28px;gap:10px;align-items:center;font-size:12px;font-weight:800;color:var(--mut)}
+.bar b{color:var(--txt);text-align:right}
+.bar i{height:8px;background:#1b222c;border-radius:9px;overflow:hidden}
+.bar i span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--y));border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.sq-star{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:rgba(255,212,0,.07);border:1px solid rgba(255,212,0,.25);font-size:13px;margin-bottom:16px}
+.sq-star b{color:var(--y)}
+.pitch{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;perspective:800px}
+.pc{position:relative;aspect-ratio:3/4.1;border-radius:14px;padding:9px 10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:linear-gradient(165deg,color-mix(in srgb,var(--c1) 70%,#000) 0%,#0b0f15 75%);transition:transform .15s ease-out,box-shadow .2s;animation:pop .45s both;animation-delay:calc(var(--i)*45ms);will-change:transform}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.94)}}
+.pc .o{font:400 30px Anton;line-height:1;position:relative;z-index:2}
+.pc .p{font-size:11px;font-weight:800;opacity:.9;position:relative;z-index:2}
+.pc img{position:absolute;right:-8%;bottom:22%;width:84%;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 12px 12px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.pc .ini{position:absolute;right:8px;bottom:30%;font:400 46px Anton;color:rgba(255,255,255,.12)}
+.pc .nm{position:absolute;left:0;right:0;bottom:0;padding:8px 6px;font-weight:800;font-size:11.5px;text-align:center;text-transform:uppercase;letter-spacing:.02em;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75) 35%);z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc.star{border-color:var(--y);box-shadow:0 0 34px -8px rgba(255,212,0,.7)}
+.pc.star .o{color:var(--y)}
+.pc.star::after{content:"★ CRAQUE";position:absolute;bottom:32px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:800;color:#141000;background:var(--y);padding:2px 6px;border-radius:6px;z-index:3}
+.sq-note{font-size:11px;color:#5d6878;margin-top:10px}
+.qpick span{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.qpick div{display:flex;gap:8px;flex-wrap:wrap}
+.qpick button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--txt);font:700 13px Inter;cursor:pointer;transition:border-color .2s,transform .2s}
+.qpick button:hover{border-color:var(--g);transform:translateY(-2px)}
+.qpick .bdg{width:30px;height:30px;font-size:9px;letter-spacing:0;border-width:1px}
+/* ===== pedido ===== */
+.card{cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card.sel{border-color:var(--y)!important;box-shadow:0 0 0 3px rgba(255,212,0,.25),0 30px 80px -40px rgba(255,212,0,.5)!important}
+.card .btn.picked{background:var(--y);color:#141000;border-color:var(--y)}
+.order{margin-top:22px;border-radius:20px;border:1.5px solid var(--g);background:linear-gradient(180deg,rgba(30,242,122,.10),var(--card));padding:18px;display:grid;gap:14px}
+.order h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+.order .ln{display:flex;flex-wrap:wrap;gap:6px}
+.order .ln span{font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.order .ln span.empty{color:var(--mut);border-style:dashed;cursor:pointer}
+.order .tot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.order .tot small{color:var(--mut);font-size:12px;display:block}
+.order .tot b{font:400 44px Anton;line-height:1}
+.order .btn{width:100%}
+.order.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.025)}}
+
+@media (min-width:860px){
+  .clubs{margin:26px 0 0;padding:6px 0 14px;flex-wrap:wrap}
+  .squad{grid-template-columns:300px 1fr;padding:28px}
+  .pitch{grid-template-columns:repeat(4,1fr)}
+  .order .btn{width:auto}
+  section{padding:110px 0}
+  .hero{padding:36px 0 90px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .htxt{display:block}.o2{margin:0;grid-column:2;grid-row:1}
+  .ctas{flex-direction:row}
+  .pain{grid-template-columns:1fr 1fr}
+  .feat{grid-template-columns:repeat(4,1fr)}
+  .f.big{grid-column:span 2;grid-row:span 2;min-height:auto}
+  .faces{grid-template-columns:repeat(6,1fr)}
+  .gal{margin:30px 0 0;padding:6px 0 14px}
+  .gal figure{width:24%}
+  .deliver{grid-template-columns:.8fr 1.2fr}
+  .sel{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .card.hot{transform:translateY(-10px);order:0}
+  .sticky{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.bdg.esc{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.bdg.esc svg{width:100%;height:100%;display:block;overflow:visible}
+.club.on .bdg.esc{filter:drop-shadow(0 0 10px rgba(30,242,122,.85))!important}
+
+/* ===== pacotes + adicionais ===== */
+.sel .full{grid-column:1/-1}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+.card .old{font-size:13px;color:var(--mut);margin-top:-2px;margin-bottom:14px}
+.card .old s{opacity:.8}
+.card .pnote{margin-bottom:16px}
+.order{display:grid;gap:16px}
+.bumps{display:grid;gap:10px}
+.bumps:empty{display:none}
+.bp{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1.5px dashed #3a4656;background:rgba(255,212,0,.04);cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.bp input{position:absolute;opacity:0;pointer-events:none}
+.bp .bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #4a5768;margin-top:1px;transition:all .2s}
+.bp.on{border-style:solid;border-color:var(--y);background:rgba(255,212,0,.09)}
+.bp.on .bx{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141000' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--y)}
+.bp div{flex:1;font-size:13px;color:var(--mut)}
+.bp b{display:block;color:var(--txt);font-size:14.5px;margin-bottom:2px}
+.bp .pp{flex:none;font:400 22px Anton;color:var(--y)}
+.bp .tagb{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--y);color:#141000;padding:2px 6px;border-radius:5px;margin-bottom:4px}
+.o-end{display:grid;gap:12px}
+@media (min-width:860px){.o-end{grid-template-columns:1fr auto;align-items:center}.order{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="top">⚽ Temporada 2026 atualizada · <b>PlayStation e PC</b> · atendimento direto no WhatsApp</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="logo"><i>P</i> PRO PATCH BR</div>
+    <div class="hero-grid">
+      <div class="htxt">
+        <div class="o1"><span class="eyebrow">Patch Brasileirão · EA FC 25 · 26 · 27</span>
+        <h1 class="disp" style="margin-top:14px">Seu time do<br>coração <span class="hl">dentro</span><br><span class="stroke">do seu FC</span></h1></div>
+        <p class="sub o3">Jogue o <b>Brasileirão</b>, a <b>Copa do Brasil</b> e a <b>Libertadores</b> com escudos, uniformes e faces dos jogadores brasileiros — no <b>PlayStation</b> ou no <b>PC</b>. Sem gambiarra: a gente te entrega pronto.</p>
+        <div class="plat o4">
+          <span class="chip"><span class="dot"></span>PS5</span>
+          <span class="chip"><span class="dot"></span>PS4</span>
+          <span class="chip"><span class="dot"></span>PC</span>
+          <span class="chip">FC 25 · FC 26 · FC 27</span>
+        </div>
+        <div class="ctas o5">
+          <a href="#ofertas" class="btn btn-g">Quero jogar com meu time →</a>
+          <a href="#" class="btn btn-o js-wa" data-msg="Oi! Vi o site e quero saber como funciona o patch Brasileirão.">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+            Tirar dúvida no WhatsApp</a>
+        </div>
+        <div class="qpick o6" id="qpick"><span>Qual é o seu time?</span><div></div></div>
+        <div class="micro o7"><span>Pagamento no Pix</span><span>Passo a passo no WhatsApp</span><span>Opção já com o jogo</span></div>
+      </div>
+      <div class="phone o2">
+        <video src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="tag2"><span class="live"></span>Gravado no <b>PS5</b></div>
+        <div class="tag">Santos na Vila ✓</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span><b>●</b> Brasileirão</span><span><b>●</b> Copa do Brasil</span><span><b>●</b> Libertadores</span><span><b>●</b> Escudos oficiais</span><span><b>●</b> Uniformes 2026</span><span><b>●</b> Faces reais</span><span><b>●</b> Placar estilo TV</span><span><b>●</b> Mosaicos da torcida</span>
+  <span><b>●</b> Brasileirão</span><span><b>●</b> Copa do Brasil</span><span><b>●</b> Libertadores</span><span><b>●</b> Escudos oficiais</span><span><b>●</b> Uniformes 2026</span><span><b>●</b> Faces reais</span><span><b>●</b> Placar estilo TV</span><span><b>●</b> Mosaicos da torcida</span>
+</div></div>
+
+<!-- DOR -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow reveal">A real</span>
+    <h2 class="disp reveal">Você pagou caro no jogo e o <span class="hy">seu time</span> nem tá lá</h2>
+    <p class="lead reveal">No EA FC, o futebol brasileiro fica de fora. Aí sobra jogar com time europeu que você nem torce. O patch resolve isso.</p>
+    <div class="pain">
+      <div class="row reveal"><span class="x">✕</span><div><b>Sem o seu clube</b><small>Você abre o jogo e não acha o time que você torce desde criança.</small></div></div>
+      <div class="row reveal"><span class="x">✕</span><div><b>Sem Brasileirão pra jogar</b><small>Nada de carreira no Brasil, nada de clássico de domingo.</small></div></div>
+      <div class="row reveal"><span class="x ok">✓</span><div><b>Com o patch: seu time completo</b><small>Escudo, camisa da temporada, elenco e faces dos jogadores.</small></div></div>
+      <div class="row reveal"><span class="x ok">✓</span><div><b>Com o patch: o campeonato inteiro</b><small>Brasileirão, Copa do Brasil e Libertadores pra jogar no modo carreira.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VEM -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">O que vem no patch</span>
+    <h2 class="disp reveal">Parece <span class="hl">transmissão</span><br>de domingo</h2>
+    <!-- CONFIRMAR: lista de conteúdo do patch (séries, estaduais, estádios). Montei pelo que aparece nos criativos. -->
+    <div class="feat">
+      <div class="f big reveal"><img src="assets/g-neymar.webp" alt="Neymar com a camisa 10 do Santos no EA FC" loading="lazy"><div><b>Elencos atualizados</b><small>Os jogadores do seu time, com número e nome na camisa.</small></div></div>
+      <div class="f reveal"><img src="assets/g-brasileirao.webp" alt="Logo do Brasileirão no centro do gramado" loading="lazy"><div><b>Brasileirão</b><small>Entrada em campo com a cara do campeonato.</small></div></div>
+      <div class="f reveal"><img src="assets/g-placar.webp" alt="Placar estilo TV São Paulo x Internacional" loading="lazy"><div><b>Placar de TV</b><small>Igual ao que você vê no domingo.</small></div></div>
+      <div class="f reveal"><img src="assets/g-liberta.webp" alt="Entrada dos times na Libertadores" loading="lazy"><div><b>Libertadores</b><small>A Glória Eterna no seu modo carreira.</small></div></div>
+      <div class="f reveal"><img src="assets/g-tifo.webp" alt="Mosaico da torcida do São Paulo" loading="lazy"><div><b>Torcida e mosaico</b><small>Arquibancada com a cor do seu clube.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FACES -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">Detalhe que faz diferença</span>
+    <h2 class="disp reveal">Faces dos <span class="hl">jogadores</span><br>de verdade</h2>
+    <p class="lead reveal">Não é boneco genérico. Bragantino, Coritiba, Sport… dá pra reconhecer o jogador na tela.</p>
+    <div class="faces reveal">
+      <img src="assets/face1.webp" alt="Face de jogador do Bragantino" loading="lazy">
+      <img src="assets/face2.webp" alt="Face de jogador do Coritiba" loading="lazy">
+      <img src="assets/face3.webp" alt="Face de jogador do Sport" loading="lazy">
+      <img src="assets/face4.webp" alt="Face de jogador do Bragantino" loading="lazy">
+      <img src="assets/face5.webp" alt="Face de jogador do Coritiba" loading="lazy">
+      <img src="assets/face6.webp" alt="Face de jogador do Sport" loading="lazy">
+    </div>
+    <div class="gal">
+      <figure><img src="assets/g-fla.webp" alt="Elenco do Flamengo no EA FC" loading="lazy"><figcaption>Flamengo no Maracanã</figcaption></figure>
+      <figure><img src="assets/g-tunel.webp" alt="Palmeiras no túnel do Brasileirão" loading="lazy"><figcaption>Palmeiras x Corinthians</figcaption></figure>
+      <figure><img src="assets/g-fla2.webp" alt="Jogadores do Flamengo" loading="lazy"><figcaption>Camisas da temporada</figcaption></figure>
+      <figure><img src="assets/g-placar.webp" alt="São Paulo x Internacional" loading="lazy"><figcaption>São Paulo x Inter</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- TIMES -->
+<section id="times" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal">Escolha o seu clube</span>
+    <h2 class="disp reveal">Toca no seu time e<br>veja o <span class="hl">elenco no jogo</span></h2>
+    <p class="lead reveal">Notas e posições tiradas do próprio patch, do jeito que aparecem na tela.</p>
+    <div class="clubs" id="clubs" role="tablist" aria-label="Clubes"></div>
+    <div class="squad" id="squad">
+      <div class="sq-side">
+        <div class="sq-head"><span class="bdg" id="sqBdg"></span><div><h3 id="sqNome"></h3><small id="sqSub"></small></div></div>
+        <div class="bars" id="sqBars"></div>
+        <div class="sq-star" id="sqStar"></div>
+        <a href="#ofertas" class="btn btn-g" id="sqCta" style="width:100%">Quero jogar com esse time →</a>
+      </div>
+      <div><div class="pitch" id="pitch"></div><div class="sq-note">Elencos e notas podem mudar com as atualizações do patch.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREGA -->
+<section style="padding-top:0">
+  <div class="wrap deliver">
+    <div class="vid reveal">
+      <video id="vEntrega" src="assets/entrega.mp4" poster="assets/entrega-poster.jpg" playsinline preload="none"></video>
+      <button id="bEntrega" aria-label="Ver vídeo"><span><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button>
+      <div class="cap" id="cEntrega">▶ Bastidor de uma entrega real (com som)</div>
+    </div>
+    <div>
+      <span class="eyebrow reveal">Como funciona</span>
+      <h2 class="disp reveal">Do Pix ao <span class="hl">primeiro jogo</span><br>em 3 passos</h2>
+      <div class="steps">
+        <div class="step reveal"><span class="n">1</span><div><b>Escolha a versão</b><small>FC 25, 26 ou 27 — só o patch ou o pacote com o jogo. PlayStation ou PC.</small></div></div>
+        <div class="step reveal"><span class="n">2</span><div><b>Chama no WhatsApp e paga no Pix</b><small>Você fala com uma pessoa, não com robô. Tira dúvida antes de pagar.</small></div></div>
+        <div class="step reveal"><span class="n">3</span><div><b>Recebe pronto e vai jogar</b><small>A gente te manda tudo configurado com o passo a passo. Escolhe seu time e entra em campo.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTAS -->
+<section class="offers" id="ofertas">
+  <div class="wrap">
+    <span class="eyebrow reveal">Escolha o seu</span>
+    <h2 class="disp reveal">Bora colocar o <span class="hl">Brasil</span><br>no seu jogo?</h2>
+    <div class="sel">
+      <div><div class="seg-l" style="margin-bottom:8px">1. Onde você joga?</div>
+        <div class="seg" data-k="plat">
+          <button class="on" data-v="PlayStation">🎮 PlayStation<small>PS5 e PS4</small></button>
+          <button data-v="PC">🖥️ PC<small>Windows</small></button>
+        </div></div>
+      <div><div class="seg-l" style="margin-bottom:8px">2. Você já tem o jogo?</div>
+        <div class="seg" data-k="tipo">
+          <button data-v="patch">Já tenho<small>quero só o patch</small></button>
+          <button class="on" data-v="combo">Não tenho<small>patch + jogo prontos</small></button>
+        </div></div>
+      <div class="full"><div class="seg-l" style="margin-bottom:8px">3. Qual versão?</div>
+        <div class="seg s3" data-k="ed">
+          <button class="on" data-v="FC 27">FC 27<small>o mais novo</small></button>
+          <button data-v="FC 26">FC 26<small>temporada passada</small></button>
+          <button data-v="FC 25">FC 25<small>o mais barato</small></button>
+        </div></div>
+    </div>
+
+    <div class="seg-l" style="margin:4px 0 14px">4. Escolha o pacote</div>
+    <div class="cards" id="cards"></div>
+
+    <div class="order" id="order">
+      <div class="o-top"><h4>Seu pedido</h4><div class="ln" id="orderLn"></div></div>
+      <div class="bumps" id="bumps"></div>
+      <div class="o-end">
+        <div class="tot"><div><small>Total no Pix</small><b id="orderTot"></b></div></div>
+        <a href="#" class="btn btn-g" id="orderGo">Finalizar no WhatsApp →</a>
+      </div>
+    </div>
+    <div class="pay"><span>🔒 Pagamento no Pix</span><span>💬 Atendimento humano</span><span>⚡ Envio após a confirmação</span></div>
+
+    <div class="cmp reveal">
+      <table>
+        <thead><tr><th></th><th class="us">Pro Patch BR</th><th>Patch comum</th></tr></thead>
+        <tbody>
+          <tr><td>Funciona no PlayStation</td><td class="us">✓</td><td class="no">✕ só PC</td></tr>
+          <tr><td>Opção com o jogo incluso</td><td class="us">✓</td><td class="no">✕</td></tr>
+          <tr><td>Você recebe pronto</td><td class="us">✓</td><td class="no">instala sozinho</td></tr>
+          <tr><td>Fala com gente no WhatsApp</td><td class="us">✓</td><td class="no">ticket / e-mail</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow reveal">Dúvidas</span>
+    <h2 class="disp reveal">Perguntas <span class="hl">frequentes</span></h2>
+    <!-- CONFIRMAR as respostas marcadas com * antes de subir -->
+    <div class="faq">
+      <details><summary>Funciona no PS5 e no PS4?</summary><p>Sim. O patch é para PlayStation (PS5 e PS4) e para PC. Na hora de comprar, escolha a sua plataforma e a gente te manda a versão certa.</p></details>
+      <details><summary>Eu preciso já ter o jogo?</summary><p>Não. Se você já tem o EA FC, compra só o patch. Se não tem, escolha “patch + jogo”: vai tudo pronto para jogar.</p></details>
+      <details><summary>Como eu recebo?</summary><p>Tudo pelo WhatsApp: depois do Pix confirmado, você recebe o acesso e o passo a passo. Se travar em alguma etapa, é só chamar.</p></details>
+      <details><summary>Qual versão eu escolho?</summary><p>A mesma do jogo que você tem (ou quer ter). O FC 27 é o mais novo, com os elencos da temporada 2026.</p></details>
+      <details><summary>Vem com Brasileirão, Copa do Brasil e Libertadores?</summary><p>Sim — dá para jogar as competições brasileiras e a Libertadores no modo carreira, com os times, uniformes e faces atualizados.</p></details>
+      <details><summary>E se eu tiver dúvida antes de comprar?</summary><p>Chama no WhatsApp. Uma pessoa da equipe responde e te ajuda a escolher a versão certa.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <h2 class="disp reveal">Hoje à noite você já<br>pode estar jogando<br><span class="hl">com o seu time</span></h2>
+    <p class="lead reveal">Escolha a versão, chama no WhatsApp e entra em campo.</p>
+    <a href="#ofertas" class="btn btn-g reveal">Escolher minha versão →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Pro Patch BR · Atendimento pelo WhatsApp</p>
+    <p>Conteúdo não oficial, feito por fãs. EA SPORTS FC é marca da Electronic Arts. PlayStation é marca da Sony Interactive Entertainment. Não temos vínculo com essas empresas nem com os clubes.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div id="stickyTxt"></div>
+  <a href="#ofertas" class="btn btn-g">Quero o meu</a>
+</div>
+
+<script id="elencos-data" type="application/json">{"clubes":[{"clube":"Flamengo","fonte":"IMG_3266 ~31-40s (Gerenciamento do Time)","times":{"ata":79,"mei":78,"def":77},"jogadores":[{"nome":"De Arrascaeta","pos":"MEI","ovr":81},{"nome":"Lucas Paquetá","pos":"MC","ovr":80},{"nome":"Jorginho","pos":"VOL","ovr":80},{"nome":"Pedro","pos":"ATA","ovr":79},{"nome":"Rossi","pos":"GL","ovr":79},{"nome":"Samuel Lino","pos":"PE","ovr":78},{"nome":"Alex Sandro","pos":"LE","ovr":78},{"nome":"Léo Ortiz","pos":"ZAG","ovr":78},{"nome":"Danilo","pos":"ZAG","ovr":78},{"nome":"Léo Pereira","pos":"ZAG","ovr":77},{"nome":"Saúl","pos":"MC","ovr":77},{"nome":"Luiz Araújo","pos":"MD","ovr":77},{"nome":"Plata","pos":"PD","ovr":76},{"nome":"Varela","pos":"LD","ovr":76}]},{"clube":"Palmeiras","fonte":"IMG_2735 (Central do Elenco, defensores) + IMG_2829 ~11s (escalação)","times":{"ata":77,"mei":77,"def":78},"jogadores":[{"nome":"Gustavo Gómez","pos":"ZAG","ovr":80,"foto":"palmeiras-gustavo-gomez.webp"},{"nome":"López","pos":"ATA","ovr":80},{"nome":"Barboza","pos":"ZAG","ovr":79},{"nome":"Andreas Pereira","pos":"MC","ovr":79},{"nome":"Vitor Roque","pos":"ATA","ovr":79},{"nome":"Arias","pos":"MEI","ovr":79},{"nome":"Murilo","pos":"ZAG","ovr":78,"foto":"palmeiras-murilo.webp"},{"nome":"Piquerez","pos":"LE","ovr":78},{"nome":"Carlos Miguel","pos":"GL","ovr":78,"foto":"palmeiras-carlos-miguel.webp"},{"nome":"Giay","pos":"LD","ovr":77,"foto":"palmeiras-giay.webp"},{"nome":"Bruno Fuchs","pos":"ZAG","ovr":75},{"nome":"Lucas Evangelista","pos":"MC","ovr":74}]},{"clube":"Santos","fonte":"foto do jogo + IMG_2829 ~12.5s","times":{"ata":76,"mei":75,"def":75},"jogadores":[{"nome":"Neymar","pos":"MEI","ovr":81},{"nome":"Philippe Coutinho","pos":"MEI","ovr":77},{"nome":"Everton","pos":"PE","ovr":77},{"nome":"Arthur","pos":"VOL","ovr":76},{"nome":"Gabriel Brazão","pos":"GL","ovr":76},{"nome":"Gabriel","pos":"ATA","ovr":76},{"nome":"Lucas Veríssimo","pos":"ZAG","ovr":76},{"nome":"Luan Peres","pos":"ZAG","ovr":75},{"nome":"Gabriel Menino","pos":"MC","ovr":74},{"nome":"Álvaro Barreal","pos":"PE","ovr":74},{"nome":"João Schmidt","pos":"VOL","ovr":73},{"nome":"Alexis Duarte","pos":"ZAG","ovr":71}]},{"clube":"Corinthians","fonte":"IMG_2829 ~6s","times":{"ata":76,"mei":76,"def":74},"jogadores":[{"nome":"Hugo Souza","pos":"GL","ovr":79},{"nome":"Yuri Alberto","pos":"ATA","ovr":78},{"nome":"Depay","pos":"MEI","ovr":78},{"nome":"Garro","pos":"MC","ovr":78},{"nome":"Breno Bidon","pos":"MC","ovr":77},{"nome":"Kaio César","pos":"ATA","ovr":75},{"nome":"Matheus Bidu","pos":"LE","ovr":75},{"nome":"Gustavo Henrique","pos":"ZAG","ovr":75},{"nome":"Gabriel Paulista","pos":"ZAG","ovr":75},{"nome":"Raniele","pos":"VOL","ovr":74},{"nome":"Matheuzinho","pos":"LD","ovr":null}]},{"clube":"São Paulo","fonte":"IMG_2829 ~13s","times":{"ata":76,"mei":73,"def":72},"jogadores":[{"nome":"Calleri","pos":"ATA","ovr":77},{"nome":"Rafael","pos":"GL","ovr":77},{"nome":"Bobadilla","pos":"MC","ovr":75},{"nome":"Arboleda","pos":"ZAG","ovr":75},{"nome":"Iago","pos":"ME","ovr":73},{"nome":"Sabino","pos":"ZAG","ovr":72},{"nome":"Djhordney","pos":"MC","ovr":68}]},{"clube":"Atlético-MG","fonte":"IMG_2829 ~4s","times":{"ata":75,"mei":73,"def":75},"jogadores":[{"nome":"Renan Lodi","pos":"LE","ovr":78},{"nome":"Fred","pos":"MC","ovr":77},{"nome":"Bernard","pos":"PE","ovr":76},{"nome":"Lyanco","pos":"ZAG","ovr":76},{"nome":"Maycon","pos":"MC","ovr":74},{"nome":"Reinier","pos":"ATA","ovr":73},{"nome":"Gabriel Delfim","pos":"GL","ovr":70},{"nome":"Vitão","pos":"ZAG","ovr":69},{"nome":"Cissé","pos":"MC","ovr":67}]},{"clube":"Grêmio","fonte":"IMG_2829 ~10s","times":{"ata":76,"mei":74,"def":72},"jogadores":[{"nome":"Carlos Vinícius","pos":"ATA","ovr":77},{"nome":"Weverton","pos":"GL","ovr":75},{"nome":"Villasanti","pos":"MC","ovr":75},{"nome":"Pavón","pos":"MD","ovr":75},{"nome":"Amuzu","pos":"ME","ovr":73},{"nome":"Barbosa","pos":"VOL","ovr":73},{"nome":"Kannemann","pos":"ZAG","ovr":73},{"nome":"João Pedro","pos":"LD","ovr":73},{"nome":"Dodi","pos":"MC","ovr":72},{"nome":"Caio Paulista","pos":"LE","ovr":72},{"nome":"Wallace","pos":"ZAG","ovr":68}]},{"clube":"Fluminense","fonte":"IMG_2829 ~9.5s","times":{"ata":76,"mei":75,"def":75},"jogadores":[{"nome":"Thiago Silva","pos":"ZAG","ovr":81},{"nome":"Fábio","pos":"GL","ovr":80},{"nome":"Hulk","pos":"ATA","ovr":79},{"nome":"Martinelli","pos":"VOL","ovr":77},{"nome":"Soteldo","pos":"PE","ovr":75},{"nome":"Ganso","pos":"MEI","ovr":75},{"nome":"Canobbio","pos":"PD","ovr":75},{"nome":"Hércules","pos":"VOL","ovr":75},{"nome":"Renê","pos":"LE","ovr":74},{"nome":"Millán","pos":"ZAG","ovr":74},{"nome":"Guga","pos":"LD","ovr":74}]},{"clube":"Cruzeiro","fonte":"IMG_2829 ~6.7s","times":{"ata":79,"mei":74,"def":75},"jogadores":[{"nome":"Kaio Jorge","pos":"ATA","ovr":79},{"nome":"Matheus Pereira","pos":"MEI","ovr":79},{"nome":"Rojas","pos":"LE","ovr":77},{"nome":"Romero","pos":"VOL","ovr":75},{"nome":"João Marcelo","pos":"ZAG","ovr":74},{"nome":"Otávio","pos":"GL","ovr":74},{"nome":"Felipe Morais","pos":"PE","ovr":67},{"nome":"Gerson","pos":"VOL","ovr":null}]},{"clube":"Botafogo","fonte":"IMG_2829 ~5s","times":{"ata":74,"mei":74,"def":74},"jogadores":[{"nome":"Danilo Santos","pos":"VOL","ovr":78},{"nome":"Alex Telles","pos":"LE","ovr":77},{"nome":"Ziyech","pos":"MEI","ovr":76},{"nome":"Arthur Cabral","pos":"ATA","ovr":75},{"nome":"Arthur Chaves","pos":"ZAG","ovr":75},{"nome":"Gabriel Batista","pos":"GL","ovr":73},{"nome":"Ferraresi","pos":"ZAG","ovr":71},{"nome":"Huguinho","pos":"VOL","ovr":70}]},{"clube":"Internacional","fonte":"IMG_2829 ~10.5s","times":{"ata":74,"mei":74,"def":73},"jogadores":[{"nome":"Alan Patrick","pos":"ME","ovr":77},{"nome":"Bernabei","pos":"ALE","ovr":76},{"nome":"Villagra","pos":"MC","ovr":75},{"nome":"Alerrandro","pos":"ATA","ovr":74},{"nome":"Thiago Maia","pos":"MC","ovr":74},{"nome":"Vitinho","pos":"MD","ovr":74},{"nome":"Bruno Gomes","pos":"ZAG","ovr":74},{"nome":"Anthoni","pos":"GL","ovr":73},{"nome":"Mercado","pos":"ZAG","ovr":72},{"nome":"Aguirre","pos":"ALD","ovr":72},{"nome":"Juninho","pos":"ZAG","ovr":70}]},{"clube":"Vasco da Gama","fonte":"IMG_2829 ~13.4s","times":{"ata":74,"mei":74,"def":74},"jogadores":[{"nome":"Léo Jardim","pos":"GL","ovr":79},{"nome":"Lescano","pos":"MEI","ovr":75},{"nome":"Thiago Mendes","pos":"VOL","ovr":75},{"nome":"Colidio","pos":"MEI","ovr":74},{"nome":"Lucas Piton","pos":"LE","ovr":74},{"nome":"Robert Renan","pos":"ZAG","ovr":74},{"nome":"David","pos":"ATA","ovr":73},{"nome":"Jair","pos":"VOL","ovr":73},{"nome":"Saldivia","pos":"ZAG","ovr":72}]},{"clube":"Bahia","fonte":"IMG_2829 ~4.5s","times":{"ata":74,"mei":75,"def":73},"jogadores":[{"nome":"Jean Lucas","pos":"MC","ovr":78},{"nome":"Luciano Juba","pos":"LE","ovr":77},{"nome":"Erick Pulga","pos":"PE","ovr":75},{"nome":"Acevedo","pos":"MC","ovr":74},{"nome":"Rodrigo Nestor","pos":"MC","ovr":74},{"nome":"David Duarte","pos":"ZAG","ovr":74},{"nome":"Ronaldo","pos":"GL","ovr":74},{"nome":"Veliz","pos":"ATA","ovr":73},{"nome":"Kanu","pos":"ZAG","ovr":70}]},{"clube":"RB Bragantino","fonte":"IMG_0479 (cartas de jogador)","times":null,"jogadores":[{"nome":"Tiago Volpi","pos":"GL","ovr":76,"foto":"bragantino-tiago-volpi.webp"},{"nome":"Juninho Capixaba","pos":"LE","ovr":75,"foto":"bragantino-juninho-capixaba.webp"},{"nome":"Cleiton","pos":"GL","ovr":74,"foto":"bragantino-cleiton.webp"},{"nome":"Lucas Barbosa","pos":"PD","ovr":74,"foto":"bragantino-lucas-barbosa.webp"},{"nome":"Fernando","pos":"ATA","ovr":74},{"nome":"Vanderlan","pos":"LE","ovr":74},{"nome":"Gustavo Marques","pos":"ZAG","ovr":73},{"nome":"Eduardo Sasha","pos":"ATA","ovr":73},{"nome":"Alix","pos":"ZAG","ovr":73},{"nome":"Isidro Pitta","pos":"ATA","ovr":73},{"nome":"Matheus Fernandes","pos":"VOL","ovr":73},{"nome":"Agustín Sant'Anna","pos":"LD","ovr":73}]},{"clube":"Fortaleza","fonte":"IMG_0482 (cartas de jogador)","times":null,"jogadores":[{"nome":"Chico","pos":"ATA","ovr":70,"foto":"fortaleza-chico.webp"},{"nome":"Ismaïla","pos":"VOL","ovr":70},{"nome":"Bastos","pos":"ZAG","ovr":70},{"nome":"João Ricardo","pos":"GL","ovr":69},{"nome":"Tomás Cardona","pos":"ZAG","ovr":69},{"nome":"Vitinho","pos":"PD","ovr":69},{"nome":"Luiz Fernando","pos":"PD","ovr":69},{"nome":"Gabriel Fuentes","pos":"LE","ovr":69},{"nome":"Lucas Sasha","pos":"MC","ovr":69},{"nome":"Pedro Henrique","pos":"ME","ovr":69}]},{"clube":"Remo","fonte":"IMG_0485 (cartas de jogador)","times":null,"jogadores":[{"nome":"Marllon","pos":"ZAG","ovr":73,"foto":"remo-marllon.webp"},{"nome":"Zé Welison","pos":"VOL","ovr":72},{"nome":"Zé Ivaldo","pos":"ZAG","ovr":72},{"nome":"Vitor Bueno","pos":"MD","ovr":72},{"nome":"Yago Pikachu","pos":"MD","ovr":72},{"nome":"Patrick","pos":"MEI","ovr":71},{"nome":"Zé Ricardo","pos":"VOL","ovr":71},{"nome":"Duplexe Tchamba","pos":"ZAG","ovr":71},{"nome":"Antonio Galeano","pos":"MD","ovr":71},{"nome":"João Lucas","pos":"LD","ovr":71},{"nome":"Leonel Picco","pos":"VOL","ovr":71},{"nome":"Marcelo Rangel","pos":"GL","ovr":70}]},{"clube":"Sport","fonte":"IMG_0486 (cartas de jogador)","times":null,"jogadores":[{"nome":"Chrystian Barletta","pos":"PD","ovr":70,"foto":"sport-chrystian-barletta.webp"},{"nome":"Pedro Perotti","pos":"ATA","ovr":69},{"nome":"Patrick de Paula","pos":"VOL","ovr":69},{"nome":"Fernando Sobral","pos":"MC","ovr":69},{"nome":"Clayson","pos":"PD","ovr":69},{"nome":"Diego Hernández","pos":"PD","ovr":68},{"nome":"Carlos De Pena","pos":"ME","ovr":68},{"nome":"Willian Oliveira","pos":"VOL","ovr":68},{"nome":"Claudinho","pos":"LD","ovr":68},{"nome":"Brenno","pos":"GL","ovr":68},{"nome":"Juan Alano","pos":"MD","ovr":68}]},{"clube":"Juventude","fonte":"IMG_0481 (cartas de jogador)","times":null,"jogadores":[{"nome":"Jandrei","pos":"GL","ovr":69},{"nome":"Rodrigo Sam","pos":"ZAG","ovr":68},{"nome":"Diogo Barbosa","pos":"LE","ovr":68},{"nome":"Manuel Castro","pos":"MD","ovr":68},{"nome":"Alan Ruschel","pos":"LE","ovr":68},{"nome":"Alan Kardec","pos":"ATA","ovr":68},{"nome":"Lucas Mineiro","pos":"MC","ovr":67},{"nome":"Fábio Lima","pos":"ME","ovr":67},{"nome":"Alisson Safira","pos":"ATA","ovr":67},{"nome":"Nathan Santos","pos":"LD","ovr":67},{"nome":"Patryck","pos":"LE","ovr":67}]}]}</script>
+<script>
+/* ===== CONFIG ===== */
+/* WHATS, PRECOS e CLUBES vêm do config.js (comum com o quiz) */
+const ELENCOS = JSON.parse(document.getElementById('elencos-data').textContent).clubes || [];
+const state = {plat:'PlayStation', tipo:'combo', ed:'FC 27', time:null};
+
+function wa(msg){ return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg); }
+function track(ev, data){ try{ if(window.fbq) fbq('track', ev, data); }catch(e){} }
+function trackC(ev, data){ try{ if(window.fbq) fbq('trackCustom', ev, data); }catch(e){} }
+const brl = n => 'R$ ' + n;
+const curto = n => { if(n.length<=10) return n; const w=n.split(' ').filter(x=>!/^(de|da|do|dos)$/i.test(x)); return w[w.length-1]; };
+const cores = n => CLUBES[n] || [n.slice(0,3).toUpperCase(),'#1ef27a','#0b0f15'];
+const bdg=(el,n)=>{ el.innerHTML=escudoSVG(n); el.classList.add('esc'); };
+
+/* ---------- times ---------- */
+const clubsEl=document.getElementById('clubs'), squad=document.getElementById('squad');
+const ordem=['Santos','Flamengo','Palmeiras','Corinthians','São Paulo','Atlético-MG','Grêmio','Fluminense','Cruzeiro','Botafogo','Internacional','Vasco da Gama','Bahia'];
+ELENCOS.sort((a,b)=>{const ia=ordem.indexOf(a.clube),ib=ordem.indexOf(b.clube);return (ia<0?99:ia)-(ib<0?99:ib)});
+ELENCOS.forEach((c,i)=>{
+  const b=document.createElement('button'); b.className='club'; b.setAttribute('role','tab');
+  b.innerHTML='<span class="bdg"></span>'+c.clube; bdg(b.firstChild,c.clube);
+  b.onclick=()=>pickClub(i,true); clubsEl.append(b);
+});
+function pickClub(i,user){
+  const c=ELENCOS[i]; if(!c) return;
+  [...clubsEl.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+  const cc=cores(c.clube); squad.style.setProperty('--c1',cc[1]==='#ffffff'||cc[1]==='#f2f2f2'?cc[2]:cc[1]);
+  bdg(document.getElementById('sqBdg'),c.clube);
+  document.getElementById('sqNome').textContent=c.clube;
+  const js=(c.jogadores||[]).filter(j=>j.nome).sort((a,b)=>(b.ovr||0)-(a.ovr||0));
+  const media=Math.round(js.filter(j=>j.ovr).reduce((s,j)=>s+j.ovr,0)/Math.max(1,js.filter(j=>j.ovr).length));
+  document.getElementById('sqSub').textContent=js.length+' jogadores no card'+(media?' · média '+media:'');
+  const t=c.times||{}, bars=document.getElementById('sqBars');
+  bars.innerHTML=['ata','mei','def'].filter(k=>t[k]).map(k=>`<div class="bar">${k.toUpperCase()}<i><span data-w="${t[k]}"></span></i><b>${t[k]}</b></div>`).join('');
+  bars.style.display=bars.innerHTML?'':'none';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('span').forEach(s=>s.style.width=(s.dataset.w-40)/(99-40)*100+'%')));
+  const star=js[0];
+  document.getElementById('sqStar').innerHTML=star?`⭐ <span>Craque do time: <b>${star.nome}</b>${star.ovr?' · '+star.ovr:''} ${star.pos||''}</span>`:'';
+  document.getElementById('pitch').innerHTML=js.slice(0,12).map((j,k)=>`<div class="pc${k===0?' star':''}" style="--i:${k}">
+      <div class="o">${j.ovr??'–'}</div><div class="p">${j.pos||''}</div>
+      ${j.foto?`<img src="assets/jogadores/${j.foto}" alt="${j.nome}" loading="lazy">`:`<span class="ini">${j.nome.split(' ').map(w=>w[0]).join('').slice(0,2)}</span>`}
+      <div class="nm" title="${j.nome}">${curto(j.nome)}</div></div>`).join('');
+  document.getElementById('sqCta').textContent='Quero jogar com o '+c.clube+' →';
+  state.timeIdx=i;
+  if(user) trackC('EscolheuTime',{time:c.clube});
+}
+document.getElementById('sqCta').addEventListener('click',()=>{ const c=ELENCOS[state.timeIdx]; if(c){ state.time=c.clube; renderOrder(true);} });
+if(ELENCOS.length) pickClub(0,false); else { document.getElementById('times').remove(); document.getElementById('qpick').remove(); }
+/* atalho no topo: "qual é o seu time?" */
+const qp=document.querySelector('#qpick div');
+ELENCOS.slice(0,6).forEach((c,i)=>{ const b=document.createElement('button'); b.innerHTML='<span class="bdg"></span>'+c.clube; bdg(b.firstChild,c.clube);
+  b.onclick=()=>{ pickClub(i,true); state.time=c.clube; renderOrder(false); document.getElementById('times').scrollIntoView({behavior:'smooth'}); }; qp?.append(b); });
+
+/* tilt nas cartas */
+document.getElementById('pitch')?.addEventListener('pointermove',e=>{
+  const c=e.target.closest('.pc'); if(!c||e.pointerType!=='mouse') return;
+  const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.04)`;
+});
+document.getElementById('pitch')?.addEventListener('pointerout',e=>{ const c=e.target.closest('.pc'); if(c) c.style.transform=''; });
+
+/* ---------- ofertas / pedido ---------- */
+document.querySelectorAll('.seg').forEach(seg=>{
+  seg.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    state[seg.dataset.k]=b.dataset.v; render(); renderOrder(true);
+  });
+});
+state.ed='FC 27'; state.pacote='completo'; state.adicionais=[];
+const ctx=()=>({plat:state.plat, ed:state.ed, tipo:state.tipo, pacote:state.pacote, adicionais:state.adicionais, time:state.time});
+function render(){
+  const box=document.getElementById('cards');
+  box.innerHTML=PACOTES.map(p=>{
+    const r=calcular({...ctx(), pacote:p.id, adicionais:[]}), on=p.id===state.pacote, mid=!!p.destaque;
+    const itens=(state.tipo==='combo' && p.id==='basico' ? ['Jogo + patch, tudo pronto para jogar'].concat(p.itens.slice(1)) : (state.tipo==='combo' && p.id!=='basico' ? ['Jogo + patch, tudo pronto'].concat(p.itens.slice(1)) : p.itens));
+    return `<div class="card${mid?' hot':''}${on?' sel':''}" data-pac="${p.id}">
+      ${mid?`<span class="badge">⭐ ${p.destaque.toUpperCase()}</span>`:''}
+      <h3>${p.nome}</h3><div class="v">${state.ed} · ${state.plat}${state.tipo==='combo'?' · com o jogo':''}</div>
+      <div class="price"><span class="cur">R$</span><span class="val">${r.precoPac}</span></div>
+      <div class="pnote">no Pix${p.extra[state.ed]?` · só + R$ ${p.extra[state.ed]} sobre o Básico`:''}</div>
+      <ul>${itens.map(i=>`<li><span>${i}</span></li>`).join('')}</ul>
+      <button class="btn ${on?'btn-o picked':'btn-o'}">${on?'Selecionado ✓':'Escolher '+p.nome}</button></div>`;
+  }).join('');
+  const ps=PRECOS[chavePlat(state.plat)]['FC 27'];
+  document.getElementById('stickyTxt').innerHTML=`<b>FC 27 · a partir de ${brl(ps.patch)}</b>só o patch · ou ${brl(ps.combo)} com o jogo`;
+}
+function renderOrder(bump){
+  const c=ctx(), r=calcular(c), o=document.getElementById('order');
+  document.getElementById('orderLn').innerHTML=`<span>${state.ed}</span><span>${r.pacote.nome}</span><span>${state.tipo==='patch'?'Só o patch':'Patch + jogo'}</span><span>${state.plat}</span>`+
+    (state.time?`<span>⚽ ${state.time}</span>`:`<span class="empty" onclick="document.getElementById('times')?.scrollIntoView({behavior:'smooth'})">+ escolher meu time</span>`);
+  document.getElementById('bumps').innerHTML=ADICIONAIS.filter(a=>a.mostra(c)).map((a,k)=>{
+    const on=state.adicionais.includes(a.id);
+    return `<label class="bp${on?' on':''}" data-b="${a.id}"><input type="checkbox"${on?' checked':''}><span class="bx"></span><div>${k===0?'<span class="tagb">Oferta no pedido</span>':''}<b>${a.nome}</b>${a.desc}</div><span class="pp">+ R$ ${a.preco(c)}</span></label>`;
+  }).join('');
+  document.getElementById('orderTot').textContent=brl(r.total);
+  if(bump){ o.classList.remove('bump'); void o.offsetWidth; o.classList.add('bump'); }
+}
+document.querySelectorAll('.seg').forEach(seg=>seg.addEventListener('click',()=>{ render(); renderOrder(true); }));
+document.getElementById('cards').addEventListener('click',e=>{
+  const c=e.target.closest('.card'); if(!c) return;
+  state.pacote=c.dataset.pac; render(); renderOrder(true);
+  const r=calcular(ctx()); track('AddToCart',{content_name:`${state.ed} ${r.pacote.nome} ${state.tipo}`, value:r.total, currency:'BRL'});
+  if(innerWidth<860) document.getElementById('order').scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('bumps').addEventListener('click',e=>{
+  const l=e.target.closest('.bp'); if(!l) return; e.preventDefault();
+  const id=l.dataset.b, i=state.adicionais.indexOf(id);
+  if(i>=0) state.adicionais.splice(i,1); else { state.adicionais.push(id); trackC('Adicional',{item:id}); }
+  renderOrder(true);
+});
+document.getElementById('orderGo').addEventListener('click',e=>{
+  e.preventDefault(); const c=ctx(), r=calcular(c);
+  track('InitiateCheckout',{content_name:`${state.ed} ${r.pacote.nome} ${state.tipo}`, value:r.total, currency:'BRL', num_items:1+r.extras.length}); track('Contact');
+  const ck=linkCheckout(c);
+  if(ck){ location.href=ck; return; }      // checkout configurado no config.js
+  window.open(wa(mensagemPedido(c,r,'['+origem('P1')+'] ')),'_blank');
+});
+render(); renderOrder(false);
+document.querySelectorAll('.js-wa').forEach(b=>b.addEventListener('click',e=>{
+  e.preventDefault(); track('Contact'); window.open(wa(b.dataset.msg),'_blank');
+}));
+
+/* vídeo da entrega */
+const v=document.getElementById('vEntrega'), bt=document.getElementById('bEntrega');
+bt.addEventListener('click',()=>{ v.controls=true; v.play(); bt.remove(); document.getElementById('cEntrega').remove(); });
+
+/* animação de entrada */
+const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* barra fixa: aparece depois do hero, some nas ofertas */
+const sticky=document.getElementById('sticky'), hero=document.querySelector('.hero'), offers=document.getElementById('ofertas');
+let seenOffers=false;
+function onScroll(){
+  const pastHero = hero.getBoundingClientRect().bottom < 0;
+  const r = offers.getBoundingClientRect(), inOffers = r.top < innerHeight && r.bottom > 0;
+  sticky.classList.toggle('show', pastHero && !inOffers);
+  if(inOffers && !seenOffers){ seenOffers=true; track('ViewContent',{content_name:'ofertas'}); }
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+</script>
+</body>
+</html>

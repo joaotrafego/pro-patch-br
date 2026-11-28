@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monte seu FC com o Brasileirão — Pro Patch BR</title>
+<meta name="description" content="Responda 3 perguntas e veja o elenco do seu time dentro do EA FC, no PlayStation ou no PC.">
+<meta name="theme-color" content="#06080b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="pixel.js"></script>
+<style>
+:root{--bg:#06080b;--card:#11161e;--card2:#161c26;--line:#1e2632;--txt:#eef2f7;--mut:#93a0b2;--g:#1ef27a;--g2:#00c853;--y:#ffd400}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+
+/* fundo: vídeo desfocado */
+.bgv{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bgv video{width:100%;height:100%;object-fit:cover;filter:blur(18px) saturate(1.2) brightness(.45);transform:scale(1.15)}
+.bgv::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 0%,rgba(30,242,122,.14),transparent 70%),linear-gradient(180deg,rgba(6,8,11,.35),rgba(6,8,11,.92))}
+
+.app{position:relative;z-index:1;min-height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:12px;min-height:44px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:.02em}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--g),var(--y));display:grid;place-items:center;font:400 16px Anton;font-style:normal;color:#04140a}
+.back{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:none;place-items:center;font-size:18px}
+.back.show{display:grid}
+.prog{flex:1;display:none}
+.prog.show{display:block}
+.prog small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:6px}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--y));border-radius:6px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+
+.stage{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr)}
+.scr{grid-area:1/1;min-width:0;display:flex;flex-direction:column;padding-top:22px;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.scr.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.scr.out{opacity:0;transform:translateX(-40px);visibility:visible}
+h1.disp{font-size:clamp(46px,13vw,68px)}
+h2.disp{font-size:clamp(36px,10vw,50px);margin-bottom:8px}
+.hl{color:var(--g)} .hy{color:var(--y)}
+.sub{color:#c6cfdb;font-size:16px;margin-top:10px}
+.mut{color:var(--mut);font-size:14px}
+
+/* intro */
+.intro-vid{margin:22px 0 18px;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;box-shadow:0 30px 70px -30px rgba(30,242,122,.5)}
+.intro-vid video{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:12.5px;font-weight:700}
+.chip b{color:var(--g)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px 22px;border-radius:16px;font-weight:800;font-size:17px;text-decoration:none;text-align:center;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn-g{background:linear-gradient(180deg,var(--g),var(--g2));color:#03140a;box-shadow:0 12px 34px -10px rgba(30,242,122,.65),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-o{background:rgba(255,255,255,.05);border:1.5px solid var(--line);color:var(--txt);font-size:15px;padding:15px}
+.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 12px 34px -10px rgba(30,242,122,.65),0 0 0 0 rgba(30,242,122,.45)}60%{box-shadow:0 12px 34px -10px rgba(30,242,122,.65),0 0 0 14px rgba(30,242,122,0)}}
+.trust{display:flex;justify-content:center;gap:16px;margin-top:14px;font-size:12px;color:var(--mut)}
+
+/* opções */
+.clubs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.club{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border-radius:16px;background:rgba(17,22,30,.85);border:1.5px solid var(--line);font-size:12.5px;font-weight:700;transition:transform .15s,border-color .15s,background .15s}
+.club:active{transform:scale(.96)}
+.club.sel{border-color:var(--g);background:rgba(30,242,122,.12)}
+.club.sel .bdg.esc{filter:drop-shadow(0 0 10px rgba(30,242,122,.85))!important}
+.bdg{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:400 16px Anton;color:#fff;background:linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);border:2px solid #2a3442;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;background:rgba(17,22,30,.85);border:1.5px solid var(--line);text-align:left;transition:transform .15s,border-color .15s,background .15s}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:var(--g);background:rgba(30,242,122,.12)}
+.opt .ic{flex:none;width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:24px}
+.opt b{display:block;font-size:17px}
+.opt small{color:var(--mut);font-size:13px}
+.opt .ck{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt.sel .ck{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306080b' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--g)}
+
+/* carregando */
+.load{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding-bottom:40px}
+.load .bdg{width:96px;height:96px;font-size:30px;animation:spin 1.2s cubic-bezier(.5,0,.5,1) infinite alternate}
+@keyframes spin{0%{transform:scale(.92) rotate(-8deg)}100%{transform:scale(1.08) rotate(8deg);box-shadow:0 0 40px rgba(30,242,122,.45)}}
+.steps{display:grid;gap:10px;width:100%;max-width:320px;text-align:left;margin-top:6px}
+.steps div{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;color:var(--mut);transition:color .3s}
+.steps div::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;transition:all .3s}
+.steps div.ok{color:var(--txt)}
+.steps div.ok::before{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306080b' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--g)}
+
+/* resultado */
+.rhead{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.rhead .bdg{width:64px;height:64px;font-size:20px;flex:none}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#03140a;background:var(--g);padding:4px 9px;border-radius:7px;margin-bottom:8px}
+.cards{display:flex;gap:9px;overflow-x:auto;margin:18px -16px 6px;padding:4px 16px 10px;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:700px}
+.cards::-webkit-scrollbar{display:none}
+.pc{flex:none;width:118px;aspect-ratio:3/4.15;border-radius:14px;padding:8px 9px;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid rgba(255,255,255,.14);background:linear-gradient(165deg,color-mix(in srgb,var(--c1) 70%,#000),#0b0f15 78%);animation:deal .5s both;animation-delay:calc(var(--i)*90ms + .15s)}
+@keyframes deal{from{opacity:0;transform:translateY(24px) rotateX(35deg)}}
+.pc .o{font:400 30px Anton;line-height:1;position:relative;z-index:2}
+.pc .p{font-size:10.5px;font-weight:800;position:relative;z-index:2}
+.pc img{position:absolute;right:-8%;bottom:24%;width:86%;aspect-ratio:1;object-fit:cover;border-radius:50%;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.pc .ini{position:absolute;right:8px;bottom:30%;font:400 42px Anton;color:rgba(255,255,255,.13)}
+.pc .nm{position:absolute;left:0;right:0;bottom:0;padding:7px 4px;font-weight:800;font-size:10.5px;text-align:center;text-transform:uppercase;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78) 35%);z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc.star{border-color:var(--y);box-shadow:0 0 26px -8px rgba(255,212,0,.8)}
+.pc.star .o{color:var(--y)}
+.feats{display:grid;gap:8px;margin:12px 0 18px}
+.feats div{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:600}
+.feats div::before{content:"✓";flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(30,242,122,.15);color:var(--g);font-weight:900;font-size:13px}
+.offer{border-radius:22px;padding:18px;border:1.5px solid var(--g);background:linear-gradient(180deg,rgba(30,242,122,.12),rgba(17,22,30,.92));margin-bottom:12px}
+.offer .lbl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+.offer .nm{font:400 30px Anton;text-transform:uppercase;line-height:1.05;margin:6px 0 2px}
+.offer .why{font-size:13.5px;color:#c6cfdb}
+.offer .pr{display:flex;align-items:flex-end;justify-content:space-between;margin:14px 0 14px}
+.offer .pr b{font:400 50px Anton;line-height:.9}
+.offer .pr small{color:var(--mut);font-size:12px;text-align:right}
+.alt{border-radius:18px;padding:14px 16px;border:1px dashed #2c3747;background:rgba(17,22,30,.7);display:flex;align-items:center;gap:12px;margin-bottom:12px;text-align:left;width:100%}
+.alt div{flex:1;font-size:13.5px}
+.alt b{display:block;font-size:15px}
+.alt span{font:400 24px Anton;color:var(--y)}
+.again{display:block;margin:16px auto 0;font-size:13px;color:var(--mut);text-decoration:underline}
+.foot{font-size:10.5px;color:#56616f;text-align:center;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bdg.esc{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.bdg.esc svg{width:100%;height:100%;display:block;overflow:visible}
+.pacs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 10px;background:rgba(0,0,0,.3);padding:5px;border-radius:14px}
+.pacs button{padding:9px 4px;border-radius:10px;font-weight:800;font-size:13px;color:var(--mut);line-height:1.15;position:relative}
+.pacs button small{display:block;font-weight:600;font-size:11px;margin-top:2px}
+.pacs button.on{background:var(--txt);color:#06080b}
+.pacs button .st{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:800;letter-spacing:.06em;background:var(--g);color:#03140a;padding:2px 5px;border-radius:5px;white-space:nowrap}
+.pitens{list-style:none;display:grid;gap:5px;font-size:13px;color:#c6cfdb;margin-bottom:12px}
+.pitens li::before{content:"✓ ";color:var(--g);font-weight:900}
+.bumps{display:grid;gap:8px}
+.bumps:empty{display:none}
+.bp{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;border:1.5px dashed #3a4656;background:rgba(255,212,0,.04);cursor:pointer;text-align:left}
+.bp .bx{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #4a5768;margin-top:1px}
+.bp.on{border-style:solid;border-color:var(--y);background:rgba(255,212,0,.09)}
+.bp.on .bx{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141000' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat;border-color:var(--y)}
+.bp div{flex:1;font-size:12.5px;color:var(--mut)}
+.bp b{display:block;color:var(--txt);font-size:14px}
+.bp .pp{flex:none;font:400 20px Anton;color:var(--y)}
+.bp .tagb{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--y);color:#141000;padding:2px 6px;border-radius:5px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="bgv" aria-hidden="true"><video src="assets/hero.mp4" autoplay muted loop playsinline></video></div>
+
+<div class="app">
+  <div class="top">
+    <button class="back" id="back" aria-label="Voltar">←</button>
+    <div class="logo" id="logo"><i>P</i>PRO PATCH BR</div>
+    <div class="prog" id="prog"><small id="progTxt"></small><div class="bar"><span id="progBar"></span></div></div>
+  </div>
+
+  <div class="stage">
+    <!-- 0 · intro -->
+    <section class="scr on" data-s="intro">
+      <h1 class="disp">Monte seu <span class="hl">EA FC</span><br>com o <span class="hy">Brasileirão</span></h1>
+      <p class="sub">Responda 6 perguntas rápidas e veja o elenco do seu time dentro do jogo, no PlayStation ou no PC.</p>
+      <div class="intro-vid"><video src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline></video></div>
+      <div class="chips"><span class="chip"><b>6</b> perguntas</span><span class="chip"><b>1</b> minuto</span><span class="chip"><b>18</b> times com elenco</span></div>
+      <button class="btn btn-g pulse" id="start">Começar →</button>
+      <div class="trust"><span>🎮 PS5 · PS4 · PC</span><span>💬 Atendimento humano</span></div>
+    </section>
+
+    <!-- 1 · time -->
+    <section class="scr" data-s="time">
+      <h2 class="disp">Qual é o seu<br><span class="hl">time do coração?</span></h2>
+      <p class="mut">Toque no escudo.</p>
+      <div class="clubs" id="clubs"></div>
+    </section>
+
+    <!-- 2 · plataforma -->
+    <section class="scr" data-s="plat">
+      <h2 class="disp">Onde você<br><span class="hl">joga?</span></h2>
+      <div class="opts" data-k="plat">
+        <button class="opt" data-v="PS5"><span class="ic">🎮</span><span><b>PlayStation 5</b><small>PS5 ou PS5 Slim/Pro</small></span><span class="ck"></span></button>
+        <button class="opt" data-v="PS4"><span class="ic">🕹️</span><span><b>PlayStation 4</b><small>PS4, Slim ou Pro</small></span><span class="ck"></span></button>
+        <button class="opt" data-v="PC"><span class="ic">🖥️</span><span><b>PC</b><small>Windows</small></span><span class="ck"></span></button>
+      </div>
+    </section>
+
+    <!-- 3 · tem o jogo -->
+    <section class="scr" data-s="jogo">
+      <h2 class="disp">Você já tem<br>o <span class="hl">EA FC?</span></h2>
+      <div class="opts" data-k="jogo">
+        <button class="opt" data-v="FC 27"><span class="ic">27</span><span><b>Tenho o FC 27</b><small>o mais novo</small></span><span class="ck"></span></button>
+        <button class="opt" data-v="FC 26"><span class="ic">26</span><span><b>Tenho o FC 26</b></span><span class="ck"></span></button>
+        <button class="opt" data-v="FC 25"><span class="ic">25</span><span><b>Tenho o FC 25</b></span><span class="ck"></span></button>
+        <button class="opt" data-v="nao"><span class="ic">✨</span><span><b>Não tenho o jogo</b><small>quero receber tudo pronto</small></span><span class="ck"></span></button>
+      </div>
+    </section>
+
+    <!-- 4 · modo -->
+    <section class="scr" data-s="modo">
+      <h2 class="disp">O que você mais<br>quer <span class="hl">jogar?</span></h2>
+      <div class="opts" data-k="modo">
+        <button class="opt" data-v="Brasileirão"><span class="ic">🏆</span><span><b>Carreira no Brasileirão</b><small>38 rodadas com o seu time</small></span><span class="ck"></span></button>
+        <button class="opt" data-v="Libertadores"><span class="ic">🌎</span><span><b>Libertadores</b><small>a Glória Eterna</small></span><span class="ck"></span></button>
+        <button class="opt" data-v="Copa do Brasil"><span class="ic">⚔️</span><span><b>Copa do Brasil</b><small>mata-mata</small></span><span class="ck"></span></button>
+        <button class="opt" data-v="Clássicos"><span class="ic">🔥</span><span><b>Clássicos</b><small>contra o rival, valendo resenha</small></span><span class="ck"></span></button>
+      </div>
+    </section>
+
+    <!-- 5 · com quem -->
+    <section class="scr" data-s="quem">
+      <h2 class="disp">Com quem você<br>mais <span class="hl">joga?</span></h2>
+      <div class="opts" data-k="quem">
+        <button class="opt" data-v="sozinho"><span class="ic">🎧</span><span><b>Sozinho</b><small>modo carreira, no meu ritmo</small></span><span class="ck"></span></button>
+        <button class="opt" data-v="amigos no sofá"><span class="ic">🛋️</span><span><b>Com os amigos no sofá</b><small>dois controles, uma TV</small></span><span class="ck"></span></button>
+        <button class="opt" data-v="online"><span class="ic">🌐</span><span><b>Online</b><small>contra a galera</small></span><span class="ck"></span></button>
+      </div>
+    </section>
+
+    <!-- 6 · quando -->
+    <section class="scr" data-s="quando">
+      <h2 class="disp">Quando você quer<br><span class="hl">entrar em campo?</span></h2>
+      <div class="opts" data-k="quando">
+        <button class="opt" data-v="hoje"><span class="ic">⚡</span><span><b>Hoje mesmo</b><small>quero jogar ainda hoje</small></span><span class="ck"></span></button>
+        <button class="opt" data-v="fim de semana"><span class="ic">📅</span><span><b>Neste fim de semana</b></span><span class="ck"></span></button>
+        <button class="opt" data-v="só olhando"><span class="ic">👀</span><span><b>Só estou olhando</b><small>quero ver como fica</small></span><span class="ck"></span></button>
+      </div>
+    </section>
+
+    <!-- 7 · montando -->
+    <section class="scr" data-s="load">
+      <div class="load">
+        <span class="bdg" id="ldBdg"></span>
+        <h2 class="disp" id="ldTit" style="font-size:34px"></h2>
+        <div class="steps" id="ldSteps"><div>Escudo e uniforme</div><div>Faces dos jogadores</div><div>Notas do elenco</div><div>Brasileirão e Libertadores</div></div>
+      </div>
+    </section>
+
+    <!-- 5 · resultado -->
+    <section class="scr" data-s="res">
+      <div class="rhead"><span class="bdg" id="rBdg"></span><div><span class="tag" id="rTag">Pronto para jogar</span><h2 class="disp" id="rTit" style="font-size:34px;margin:0"></h2></div></div>
+      <div class="cards" id="rCards"></div>
+      <div class="feats" id="rFeats"></div>
+      <div class="offer">
+        <div class="lbl">Recomendado pra você</div>
+        <div class="nm" id="oNome"></div>
+        <div class="why" id="oWhy"></div>
+        <div class="pacs" id="oPacs"></div>
+        <ul class="pitens" id="oItens"></ul>
+        <div class="bumps" id="oBumps"></div>
+        <div class="pr"><b id="oPreco"></b><small>total no Pix<br>entrega pelo WhatsApp</small></div>
+        <a href="#" class="btn btn-g pulse" id="oGo"></a>
+      </div>
+      <button class="alt" id="alt"></button>
+      <button class="again" id="again">Refazer o quiz</button>
+      <p class="foot">Conteúdo não oficial, feito por fãs. EA SPORTS FC é marca da Electronic Arts; PlayStation, da Sony. Sem vínculo com essas empresas nem com os clubes.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+const ORDEM=['Flamengo','Palmeiras','Santos','Corinthians','São Paulo','Atlético-MG','Grêmio','Fluminense','Cruzeiro','Botafogo','Internacional','Vasco da Gama','Bahia','RB Bragantino','Fortaleza','Sport','Remo','Juventude'];
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const cores=n=>CLUBES[n]||CLUBES[n.replace(' da Gama','')]||[n.slice(0,3).toUpperCase(),'#1ef27a','#0b0f15'];
+const bdg=(el,n)=>{ el.innerHTML=escudoSVG(n); el.classList.add('esc'); };
+const curto=n=>{if(n.length<=10)return n;const w=n.split(' ').filter(x=>!/^(de|da|do|dos)$/i.test(x));return w[w.length-1];};
+const brl=n=>'R$ '+n;
+const track=(e,d)=>{try{window.fbq&&fbq('track',e,d)}catch(_){}};
+const trackC=(e,d)=>{try{window.fbq&&fbq('trackCustom',e,d)}catch(_){}};
+const wa=m=>'https://wa.me/'+WHATS+'?text='+encodeURIComponent(m);
+
+let ELENCOS=[]; origem('QUIZ');
+const st={time:null,plat:null,jogo:null,modo:null,quem:null,quando:null}; let hist=['intro'], preTime=false;
+const $=id=>document.getElementById(id);
+const scr=n=>document.querySelector(`.scr[data-s="${n}"]`);
+
+/* telas */
+const PERG=['time','plat','jogo','modo','quem','quando'];
+function go(n,back){
+  const nx=scr(n);
+  document.querySelectorAll('.scr.on,.scr.out').forEach(c=>{ if(c===nx) return; c.classList.remove('on');
+    if(!back){ c.classList.add('out'); clearTimeout(c._t); c._t=setTimeout(()=>c.classList.remove('out'),360); } else c.classList.remove('out'); });
+  nx.classList.remove('out'); nx.style.transform=back?'translateX(-40px)':''; void nx.offsetWidth; nx.style.transform=''; nx.classList.add('on');
+  if(!back) hist.push(n);
+  const qi=PERG.filter(p=>!(preTime&&p==='time')).indexOf(n), tot=preTime?5:6;
+  $('prog').classList.toggle('show',qi>=0); $('logo').style.display=qi>=0?'none':'';
+  $('back').classList.toggle('show',qi>=0);
+  if(qi>=0){ $('progTxt').textContent=`Pergunta ${qi+1} de ${tot}`; $('progBar').style.width=((qi+1)/tot*100)+'%'; }
+  scrollTo(0,0); setTimeout(()=>scrollTo(0,0),60);
+}
+$('back').onclick=()=>{ if(hist.length<2) return; hist.pop(); go(hist[hist.length-1],true); };
+$('start').onclick=()=>{ trackC('QuizInicio',{}); go(preTime?'plat':'time'); };
+$('again').onclick=()=>{ Object.assign(st,{time:null,plat:null,jogo:null,modo:null,quem:null,quando:null}); preTime=false; document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel')); hist=['intro']; go('time'); };
+
+/* pergunta 1: clubes */
+function montarClubes(){
+  const box=$('clubs');
+  ELENCOS.forEach(c=>{
+    const b=document.createElement('button'); b.className='club'; b.innerHTML='<span class="bdg"></span>'+c.clube.replace(' da Gama',''); bdg(b.firstChild,c.clube);
+    b.onclick=()=>{ box.querySelectorAll('.club').forEach(x=>x.classList.toggle('sel',x===b)); st.time=c.clube; trackC('QuizTime',{time:c.clube}); setTimeout(()=>go('plat'),260); };
+    box.append(b);
+  });
+}
+/* perguntas 2 e 3 */
+document.querySelectorAll('.opts').forEach(box=>box.addEventListener('click',e=>{
+  const o=e.target.closest('.opt'); if(!o) return;
+  box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===o));
+  st[box.dataset.k]=o.dataset.v; trackC('QuizPergunta',{[box.dataset.k]:o.dataset.v});
+  const prox={plat:'jogo',jogo:'modo',modo:'quem',quem:'quando'}[box.dataset.k];
+  setTimeout(()=> prox ? go(prox) : carregar(), 260);
+}));
+
+/* montando o elenco */
+function carregar(){
+  bdg($('ldBdg'),st.time); $('ldTit').innerHTML=`Montando o elenco<br>do <span class="hl">${st.time.replace(' da Gama','')}</span>…`;
+  const it=[...$('ldSteps').children]; it.forEach(x=>x.classList.remove('ok'));
+  go('load'); hist.pop(); // não volta para a tela de carregando
+  it.forEach((x,i)=>setTimeout(()=>x.classList.add('ok'),500+i*550));
+  setTimeout(resultado,500+it.length*550+350);
+}
+
+/* resultado + oferta */
+function oferta(){
+  const tem=st.jogo!=='nao';
+  if(tem) return {ed:st.jogo,tipo:'patch',nome:`Patch ${st.jogo}`,why:`Você já tem o ${st.jogo}: é só receber o patch e jogar com o ${st.time.replace(' da Gama','')}.`};
+  return {ed:'FC 27',tipo:'combo',nome:'FC 27 + Patch',why:'Você não tem o jogo: recebe o FC 27 já com o patch, tudo pronto para jogar.'};
+}
+function alternativa(o){
+  if(o.tipo==='patch' && o.ed!=='FC 27') return {ed:'FC 27',tipo:'combo',t:'Quer o mais novo?',d:'FC 27 + patch, tudo pronto'};
+  if(o.tipo==='combo' && o.ed==='FC 27') return {ed:'FC 26',tipo:'combo',t:'Quer gastar menos?',d:'FC 26 + patch, tudo pronto'};
+  return null;
+}
+let atual=null, pac='completo', adic=[];
+const qctx=()=>({plat:st.plat, ed:atual.ed, tipo:atual.tipo, pacote:pac, adicionais:adic, time:st.time});
+function resultado(){
+  const c=ELENCOS.find(x=>x.clube===st.time), nome=st.time.replace(' da Gama',''), plat=st.plat==='PC'?'PC':st.plat;
+  bdg($('rBdg'),st.time); $('rTit').innerHTML=`Seu <span class="hl">${nome}</span><br>no ${plat}`;
+  const js=(c.jogadores||[]).filter(j=>j.nome).sort((a,b)=>(b.ovr||0)-(a.ovr||0)).slice(0,6);
+  const cc=cores(st.time), c1=['#ffffff','#f2f2f2','#111111'].includes(cc[1])?'#1b5e3a':cc[1];
+  $('rCards').innerHTML=js.map((j,k)=>`<div class="pc${k===0?' star':''}" style="--i:${k};--c1:${c1}"><div class="o">${j.ovr??'–'}</div><div class="p">${j.pos||''}</div>${j.foto?`<img src="assets/jogadores/${j.foto}" alt="">`:`<span class="ini">${j.nome.split(' ').filter(w=>!/^(de|da|do)$/i.test(w)).map(w=>w[0]).join('').slice(0,2)}</span>`}<div class="nm">${curto(j.nome)}</div></div>`).join('');
+  const t=c.times; $('rFeats').innerHTML=[
+    `Elenco do ${nome} com notas e posições${t?` (ATA ${t.ata} · MEI ${t.mei} · DEF ${t.def})`:''}`,
+    'Escudo, uniforme da temporada e faces dos jogadores',
+    ({'Brasileirão':'Brasileirão completo para a sua carreira','Libertadores':'Libertadores liberada no modo carreira','Copa do Brasil':'Copa do Brasil no mata-mata','Clássicos':'Clássicos com os rivais de verdade'})[st.modo] || 'Brasileirão, Copa do Brasil e Libertadores',
+    st.quem==='amigos no sofá' ? 'Pronto para a resenha com os amigos no sofá' : st.quem==='online' ? 'Seu time escolhido nas partidas com a galera' : 'Do seu jeito, no seu ritmo'
+  ].map(x=>`<div>${x}</div>`).join('');
+  $('rTag').textContent = st.quando==='hoje' ? 'Dá para jogar hoje' : st.quando==='fim de semana' ? 'Pronto para o fim de semana' : 'Pronto para jogar';
+  pac='completo'; adic=[];
+  mostrarOferta(oferta());
+  go('res'); hist=['intro','res'];
+  track('ViewContent',{content_name:'quiz resultado',content_category:st.time}); trackC('QuizResultado',{time:st.time,plat:st.plat,jogo:st.jogo,modo:st.modo,quem:st.quem,quando:st.quando});
+}
+function mostrarOferta(o){
+  atual=o;
+  $('oNome').textContent=o.nome; $('oWhy').textContent=o.why;
+  $('oGo').textContent=`Receber meu ${st.time.replace(' da Gama','')} no WhatsApp →`;
+  const a=alternativa(o), al=$('alt');
+  if(a){ al.style.display=''; al.innerHTML=`<div><b>${a.t}</b>${a.d}</div><span>a partir de ${brl(calcular({plat:st.plat,ed:a.ed,tipo:a.tipo,pacote:'basico'}).total)}</span>`;
+    al.onclick=()=>{ mostrarOferta({ed:a.ed,tipo:a.tipo,nome:a.ed+' + Patch',why:a.d+'.'}); track('AddToCart',{content_name:a.ed+' '+a.tipo,value:calcular(qctx()).total,currency:'BRL'}); $('oNome').scrollIntoView({behavior:'smooth',block:'center'}); }; }
+  else al.style.display='none';
+  pintarOferta();
+}
+function pintarOferta(){
+  const c=qctx(), r=calcular(c);
+  $('oPacs').innerHTML=PACOTES.map(p=>`<button data-p="${p.id}" class="${p.id===pac?'on':''}">${p.destaque?'<span class="st">MAIS ESCOLHIDO</span>':''}${p.nome}<small>${brl(calcular({...c,pacote:p.id,adicionais:[]}).precoPac)}</small></button>`).join('');
+  $('oItens').innerHTML=r.pacote.itens.map(i=>`<li>${i}</li>`).join('');
+  $('oBumps').innerHTML=ADICIONAIS.filter(a=>a.mostra(c)).sort((x,y)=>(st.quem==='amigos no sofá'&&y.id==='amigo')-(st.quem==='amigos no sofá'&&x.id==='amigo')).map((a,k)=>{
+    const on=adic.includes(a.id);
+    return `<label class="bp${on?' on':''}" data-b="${a.id}"><span class="bx"></span><div>${k===0?`<span class="tagb">${a.id==='amigo'&&st.quem==='amigos no sofá'?'Pra sua resenha':'Oferta no pedido'}</span>`:''}<b>${a.nome}</b>${a.desc}</div><span class="pp">+ R$ ${a.preco(c)}</span></label>`;
+  }).join('');
+  $('oPreco').textContent=brl(r.total);
+}
+$('oPacs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; pac=b.dataset.p; adic=adic.filter(id=>ADICIONAIS.find(a=>a.id===id).mostra({...qctx(),pk:chavePlat(st.plat)})); pintarOferta(); const r=calcular(qctx()); track('AddToCart',{content_name:`${atual.ed} ${r.pacote.nome}`,value:r.total,currency:'BRL'}); });
+$('oBumps').addEventListener('click',e=>{ const l=e.target.closest('.bp'); if(!l) return; e.preventDefault(); const id=l.dataset.b, i=adic.indexOf(id); if(i>=0) adic.splice(i,1); else { adic.push(id); trackC('Adicional',{item:id}); } pintarOferta(); });
+$('oGo').onclick=e=>{
+  e.preventDefault(); const c=qctx(), r=calcular(c);
+  track('InitiateCheckout',{content_name:`${atual.ed} ${r.pacote.nome} ${atual.tipo}`,value:r.total,currency:'BRL',num_items:1+r.extras.length}); track('Contact');
+  const ck=linkCheckout(c);
+  if(ck){ location.href=ck; return; }
+  const perfil=`[${origem('QUIZ')}] Fiz o quiz: jogo no ${st.plat} (${st.quem}), quero jogar ${st.modo}, ${st.quando==='hoje'?'quero começar hoje':st.quando==='fim de semana'?'quero jogar no fim de semana':'estou vendo como funciona'}. `;
+  window.open(wa(mensagemPedido(c,r,perfil)),'_blank');
+};
+
+/* dados + ?time=flamengo (vindo do anúncio do clube) */
+fetch('elencos.json').then(r=>r.json()).then(d=>{
+  ELENCOS=d.clubes.sort((a,b)=>{const i=ORDEM.indexOf(a.clube),j=ORDEM.indexOf(b.clube);return(i<0?99:i)-(j<0?99:j)});
+  montarClubes();
+  const q=new URLSearchParams(location.search).get('time');
+  const c=q&&ELENCOS.find(x=>slug(x.clube).startsWith(slug(q)));
+  if(c){ st.time=c.clube; preTime=true; [...$('clubs').children].find(b=>b.textContent===c.clube.replace(' da Gama',''))?.classList.add('sel');
+    document.querySelector('[data-s="intro"] h1').innerHTML=`Seu <span class="hl">${c.clube.replace(' da Gama','')}</span><br>no seu <span class="hy">EA FC</span>`;
+    document.querySelector('[data-s="intro"] .sub').textContent='Faltam só 5 perguntas rápidas para ver o elenco dele dentro do jogo, no PlayStation ou no PC.';
+    document.querySelector('.chips').firstElementChild.innerHTML='<b>5</b> perguntas'; }
+});
+</script>
+</body>
+</html>

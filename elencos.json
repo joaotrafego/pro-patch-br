@@ -1,0 +1,1133 @@
+{
+ "clubes": [
+  {
+   "clube": "Flamengo",
+   "fonte": "IMG_3266 ~31-40s (Gerenciamento do Time)",
+   "times": {
+    "ata": 79,
+    "mei": 78,
+    "def": 77
+   },
+   "jogadores": [
+    {
+     "nome": "De Arrascaeta",
+     "pos": "MEI",
+     "ovr": 81
+    },
+    {
+     "nome": "Lucas Paquetá",
+     "pos": "MC",
+     "ovr": 80
+    },
+    {
+     "nome": "Jorginho",
+     "pos": "VOL",
+     "ovr": 80
+    },
+    {
+     "nome": "Pedro",
+     "pos": "ATA",
+     "ovr": 79
+    },
+    {
+     "nome": "Rossi",
+     "pos": "GL",
+     "ovr": 79
+    },
+    {
+     "nome": "Samuel Lino",
+     "pos": "PE",
+     "ovr": 78
+    },
+    {
+     "nome": "Alex Sandro",
+     "pos": "LE",
+     "ovr": 78
+    },
+    {
+     "nome": "Léo Ortiz",
+     "pos": "ZAG",
+     "ovr": 78
+    },
+    {
+     "nome": "Danilo",
+     "pos": "ZAG",
+     "ovr": 78
+    },
+    {
+     "nome": "Léo Pereira",
+     "pos": "ZAG",
+     "ovr": 77
+    },
+    {
+     "nome": "Saúl",
+     "pos": "MC",
+     "ovr": 77
+    },
+    {
+     "nome": "Luiz Araújo",
+     "pos": "MD",
+     "ovr": 77
+    },
+    {
+     "nome": "Plata",
+     "pos": "PD",
+     "ovr": 76
+    },
+    {
+     "nome": "Varela",
+     "pos": "LD",
+     "ovr": 76
+    }
+   ]
+  },
+  {
+   "clube": "Palmeiras",
+   "fonte": "IMG_2735 (Central do Elenco, defensores) + IMG_2829 ~11s (escalação)",
+   "times": {
+    "ata": 77,
+    "mei": 77,
+    "def": 78
+   },
+   "jogadores": [
+    {
+     "nome": "Gustavo Gómez",
+     "pos": "ZAG",
+     "ovr": 80,
+     "foto": "palmeiras-gustavo-gomez.webp"
+    },
+    {
+     "nome": "López",
+     "pos": "ATA",
+     "ovr": 80
+    },
+    {
+     "nome": "Barboza",
+     "pos": "ZAG",
+     "ovr": 79
+    },
+    {
+     "nome": "Andreas Pereira",
+     "pos": "MC",
+     "ovr": 79
+    },
+    {
+     "nome": "Vitor Roque",
+     "pos": "ATA",
+     "ovr": 79
+    },
+    {
+     "nome": "Arias",
+     "pos": "MEI",
+     "ovr": 79
+    },
+    {
+     "nome": "Murilo",
+     "pos": "ZAG",
+     "ovr": 78,
+     "foto": "palmeiras-murilo.webp"
+    },
+    {
+     "nome": "Piquerez",
+     "pos": "LE",
+     "ovr": 78
+    },
+    {
+     "nome": "Carlos Miguel",
+     "pos": "GL",
+     "ovr": 78,
+     "foto": "palmeiras-carlos-miguel.webp"
+    },
+    {
+     "nome": "Giay",
+     "pos": "LD",
+     "ovr": 77,
+     "foto": "palmeiras-giay.webp"
+    },
+    {
+     "nome": "Bruno Fuchs",
+     "pos": "ZAG",
+     "ovr": 75
+    },
+    {
+     "nome": "Lucas Evangelista",
+     "pos": "MC",
+     "ovr": 74
+    }
+   ]
+  },
+  {
+   "clube": "Santos",
+   "fonte": "foto do jogo + IMG_2829 ~12.5s",
+   "times": {
+    "ata": 76,
+    "mei": 75,
+    "def": 75
+   },
+   "jogadores": [
+    {
+     "nome": "Neymar",
+     "pos": "MEI",
+     "ovr": 81
+    },
+    {
+     "nome": "Philippe Coutinho",
+     "pos": "MEI",
+     "ovr": 77
+    },
+    {
+     "nome": "Everton",
+     "pos": "PE",
+     "ovr": 77
+    },
+    {
+     "nome": "Arthur",
+     "pos": "VOL",
+     "ovr": 76
+    },
+    {
+     "nome": "Gabriel Brazão",
+     "pos": "GL",
+     "ovr": 76
+    },
+    {
+     "nome": "Gabriel",
+     "pos": "ATA",
+     "ovr": 76
+    },
+    {
+     "nome": "Lucas Veríssimo",
+     "pos": "ZAG",
+     "ovr": 76
+    },
+    {
+     "nome": "Luan Peres",
+     "pos": "ZAG",
+     "ovr": 75
+    },
+    {
+     "nome": "Gabriel Menino",
+     "pos": "MC",
+     "ovr": 74
+    },
+    {
+     "nome": "Álvaro Barreal",
+     "pos": "PE",
+     "ovr": 74
+    },
+    {
+     "nome": "João Schmidt",
+     "pos": "VOL",
+     "ovr": 73
+    },
+    {
+     "nome": "Alexis Duarte",
+     "pos": "ZAG",
+     "ovr": 71
+    }
+   ]
+  },
+  {
+   "clube": "Corinthians",
+   "fonte": "IMG_2829 ~6s",
+   "times": {
+    "ata": 76,
+    "mei": 76,
+    "def": 74
+   },
+   "jogadores": [
+    {
+     "nome": "Hugo Souza",
+     "pos": "GL",
+     "ovr": 79
+    },
+    {
+     "nome": "Yuri Alberto",
+     "pos": "ATA",
+     "ovr": 78
+    },
+    {
+     "nome": "Depay",
+     "pos": "MEI",
+     "ovr": 78
+    },
+    {
+     "nome": "Garro",
+     "pos": "MC",
+     "ovr": 78
+    },
+    {
+     "nome": "Breno Bidon",
+     "pos": "MC",
+     "ovr": 77
+    },
+    {
+     "nome": "Kaio César",
+     "pos": "ATA",
+     "ovr": 75
+    },
+    {
+     "nome": "Matheus Bidu",
+     "pos": "LE",
+     "ovr": 75
+    },
+    {
+     "nome": "Gustavo Henrique",
+     "pos": "ZAG",
+     "ovr": 75
+    },
+    {
+     "nome": "Gabriel Paulista",
+     "pos": "ZAG",
+     "ovr": 75
+    },
+    {
+     "nome": "Raniele",
+     "pos": "VOL",
+     "ovr": 74
+    },
+    {
+     "nome": "Matheuzinho",
+     "pos": "LD",
+     "ovr": null
+    }
+   ]
+  },
+  {
+   "clube": "São Paulo",
+   "fonte": "IMG_2829 ~13s",
+   "times": {
+    "ata": 76,
+    "mei": 73,
+    "def": 72
+   },
+   "jogadores": [
+    {
+     "nome": "Calleri",
+     "pos": "ATA",
+     "ovr": 77
+    },
+    {
+     "nome": "Rafael",
+     "pos": "GL",
+     "ovr": 77
+    },
+    {
+     "nome": "Bobadilla",
+     "pos": "MC",
+     "ovr": 75
+    },
+    {
+     "nome": "Arboleda",
+     "pos": "ZAG",
+     "ovr": 75
+    },
+    {
+     "nome": "Iago",
+     "pos": "ME",
+     "ovr": 73
+    },
+    {
+     "nome": "Sabino",
+     "pos": "ZAG",
+     "ovr": 72
+    },
+    {
+     "nome": "Djhordney",
+     "pos": "MC",
+     "ovr": 68
+    }
+   ]
+  },
+  {
+   "clube": "Atlético-MG",
+   "fonte": "IMG_2829 ~4s",
+   "times": {
+    "ata": 75,
+    "mei": 73,
+    "def": 75
+   },
+   "jogadores": [
+    {
+     "nome": "Renan Lodi",
+     "pos": "LE",
+     "ovr": 78
+    },
+    {
+     "nome": "Fred",
+     "pos": "MC",
+     "ovr": 77
+    },
+    {
+     "nome": "Bernard",
+     "pos": "PE",
+     "ovr": 76
+    },
+    {
+     "nome": "Lyanco",
+     "pos": "ZAG",
+     "ovr": 76
+    },
+    {
+     "nome": "Maycon",
+     "pos": "MC",
+     "ovr": 74
+    },
+    {
+     "nome": "Reinier",
+     "pos": "ATA",
+     "ovr": 73
+    },
+    {
+     "nome": "Gabriel Delfim",
+     "pos": "GL",
+     "ovr": 70
+    },
+    {
+     "nome": "Vitão",
+     "pos": "ZAG",
+     "ovr": 69
+    },
+    {
+     "nome": "Cissé",
+     "pos": "MC",
+     "ovr": 67
+    }
+   ]
+  },
+  {
+   "clube": "Grêmio",
+   "fonte": "IMG_2829 ~10s",
+   "times": {
+    "ata": 76,
+    "mei": 74,
+    "def": 72
+   },
+   "jogadores": [
+    {
+     "nome": "Carlos Vinícius",
+     "pos": "ATA",
+     "ovr": 77
+    },
+    {
+     "nome": "Weverton",
+     "pos": "GL",
+     "ovr": 75
+    },
+    {
+     "nome": "Villasanti",
+     "pos": "MC",
+     "ovr": 75
+    },
+    {
+     "nome": "Pavón",
+     "pos": "MD",
+     "ovr": 75
+    },
+    {
+     "nome": "Amuzu",
+     "pos": "ME",
+     "ovr": 73
+    },
+    {
+     "nome": "Barbosa",
+     "pos": "VOL",
+     "ovr": 73
+    },
+    {
+     "nome": "Kannemann",
+     "pos": "ZAG",
+     "ovr": 73
+    },
+    {
+     "nome": "João Pedro",
+     "pos": "LD",
+     "ovr": 73
+    },
+    {
+     "nome": "Dodi",
+     "pos": "MC",
+     "ovr": 72
+    },
+    {
+     "nome": "Caio Paulista",
+     "pos": "LE",
+     "ovr": 72
+    },
+    {
+     "nome": "Wallace",
+     "pos": "ZAG",
+     "ovr": 68
+    }
+   ]
+  },
+  {
+   "clube": "Fluminense",
+   "fonte": "IMG_2829 ~9.5s",
+   "times": {
+    "ata": 76,
+    "mei": 75,
+    "def": 75
+   },
+   "jogadores": [
+    {
+     "nome": "Thiago Silva",
+     "pos": "ZAG",
+     "ovr": 81
+    },
+    {
+     "nome": "Fábio",
+     "pos": "GL",
+     "ovr": 80
+    },
+    {
+     "nome": "Hulk",
+     "pos": "ATA",
+     "ovr": 79
+    },
+    {
+     "nome": "Martinelli",
+     "pos": "VOL",
+     "ovr": 77
+    },
+    {
+     "nome": "Soteldo",
+     "pos": "PE",
+     "ovr": 75
+    },
+    {
+     "nome": "Ganso",
+     "pos": "MEI",
+     "ovr": 75
+    },
+    {
+     "nome": "Canobbio",
+     "pos": "PD",
+     "ovr": 75
+    },
+    {
+     "nome": "Hércules",
+     "pos": "VOL",
+     "ovr": 75
+    },
+    {
+     "nome": "Renê",
+     "pos": "LE",
+     "ovr": 74
+    },
+    {
+     "nome": "Millán",
+     "pos": "ZAG",
+     "ovr": 74
+    },
+    {
+     "nome": "Guga",
+     "pos": "LD",
+     "ovr": 74
+    }
+   ]
+  },
+  {
+   "clube": "Cruzeiro",
+   "fonte": "IMG_2829 ~6.7s",
+   "times": {
+    "ata": 79,
+    "mei": 74,
+    "def": 75
+   },
+   "jogadores": [
+    {
+     "nome": "Kaio Jorge",
+     "pos": "ATA",
+     "ovr": 79
+    },
+    {
+     "nome": "Matheus Pereira",
+     "pos": "MEI",
+     "ovr": 79
+    },
+    {
+     "nome": "Rojas",
+     "pos": "LE",
+     "ovr": 77
+    },
+    {
+     "nome": "Romero",
+     "pos": "VOL",
+     "ovr": 75
+    },
+    {
+     "nome": "João Marcelo",
+     "pos": "ZAG",
+     "ovr": 74
+    },
+    {
+     "nome": "Otávio",
+     "pos": "GL",
+     "ovr": 74
+    },
+    {
+     "nome": "Felipe Morais",
+     "pos": "PE",
+     "ovr": 67
+    },
+    {
+     "nome": "Gerson",
+     "pos": "VOL",
+     "ovr": null
+    }
+   ]
+  },
+  {
+   "clube": "Botafogo",
+   "fonte": "IMG_2829 ~5s",
+   "times": {
+    "ata": 74,
+    "mei": 74,
+    "def": 74
+   },
+   "jogadores": [
+    {
+     "nome": "Danilo Santos",
+     "pos": "VOL",
+     "ovr": 78
+    },
+    {
+     "nome": "Alex Telles",
+     "pos": "LE",
+     "ovr": 77
+    },
+    {
+     "nome": "Ziyech",
+     "pos": "MEI",
+     "ovr": 76
+    },
+    {
+     "nome": "Arthur Cabral",
+     "pos": "ATA",
+     "ovr": 75
+    },
+    {
+     "nome": "Arthur Chaves",
+     "pos": "ZAG",
+     "ovr": 75
+    },
+    {
+     "nome": "Gabriel Batista",
+     "pos": "GL",
+     "ovr": 73
+    },
+    {
+     "nome": "Ferraresi",
+     "pos": "ZAG",
+     "ovr": 71
+    },
+    {
+     "nome": "Huguinho",
+     "pos": "VOL",
+     "ovr": 70
+    }
+   ]
+  },
+  {
+   "clube": "Internacional",
+   "fonte": "IMG_2829 ~10.5s",
+   "times": {
+    "ata": 74,
+    "mei": 74,
+    "def": 73
+   },
+   "jogadores": [
+    {
+     "nome": "Alan Patrick",
+     "pos": "ME",
+     "ovr": 77
+    },
+    {
+     "nome": "Bernabei",
+     "pos": "ALE",
+     "ovr": 76
+    },
+    {
+     "nome": "Villagra",
+     "pos": "MC",
+     "ovr": 75
+    },
+    {
+     "nome": "Alerrandro",
+     "pos": "ATA",
+     "ovr": 74
+    },
+    {
+     "nome": "Thiago Maia",
+     "pos": "MC",
+     "ovr": 74
+    },
+    {
+     "nome": "Vitinho",
+     "pos": "MD",
+     "ovr": 74
+    },
+    {
+     "nome": "Bruno Gomes",
+     "pos": "ZAG",
+     "ovr": 74
+    },
+    {
+     "nome": "Anthoni",
+     "pos": "GL",
+     "ovr": 73
+    },
+    {
+     "nome": "Mercado",
+     "pos": "ZAG",
+     "ovr": 72
+    },
+    {
+     "nome": "Aguirre",
+     "pos": "ALD",
+     "ovr": 72
+    },
+    {
+     "nome": "Juninho",
+     "pos": "ZAG",
+     "ovr": 70
+    }
+   ]
+  },
+  {
+   "clube": "Vasco da Gama",
+   "fonte": "IMG_2829 ~13.4s",
+   "times": {
+    "ata": 74,
+    "mei": 74,
+    "def": 74
+   },
+   "jogadores": [
+    {
+     "nome": "Léo Jardim",
+     "pos": "GL",
+     "ovr": 79
+    },
+    {
+     "nome": "Lescano",
+     "pos": "MEI",
+     "ovr": 75
+    },
+    {
+     "nome": "Thiago Mendes",
+     "pos": "VOL",
+     "ovr": 75
+    },
+    {
+     "nome": "Colidio",
+     "pos": "MEI",
+     "ovr": 74
+    },
+    {
+     "nome": "Lucas Piton",
+     "pos": "LE",
+     "ovr": 74
+    },
+    {
+     "nome": "Robert Renan",
+     "pos": "ZAG",
+     "ovr": 74
+    },
+    {
+     "nome": "David",
+     "pos": "ATA",
+     "ovr": 73
+    },
+    {
+     "nome": "Jair",
+     "pos": "VOL",
+     "ovr": 73
+    },
+    {
+     "nome": "Saldivia",
+     "pos": "ZAG",
+     "ovr": 72
+    }
+   ]
+  },
+  {
+   "clube": "Bahia",
+   "fonte": "IMG_2829 ~4.5s",
+   "times": {
+    "ata": 74,
+    "mei": 75,
+    "def": 73
+   },
+   "jogadores": [
+    {
+     "nome": "Jean Lucas",
+     "pos": "MC",
+     "ovr": 78
+    },
+    {
+     "nome": "Luciano Juba",
+     "pos": "LE",
+     "ovr": 77
+    },
+    {
+     "nome": "Erick Pulga",
+     "pos": "PE",
+     "ovr": 75
+    },
+    {
+     "nome": "Acevedo",
+     "pos": "MC",
+     "ovr": 74
+    },
+    {
+     "nome": "Rodrigo Nestor",
+     "pos": "MC",
+     "ovr": 74
+    },
+    {
+     "nome": "David Duarte",
+     "pos": "ZAG",
+     "ovr": 74
+    },
+    {
+     "nome": "Ronaldo",
+     "pos": "GL",
+     "ovr": 74
+    },
+    {
+     "nome": "Veliz",
+     "pos": "ATA",
+     "ovr": 73
+    },
+    {
+     "nome": "Kanu",
+     "pos": "ZAG",
+     "ovr": 70
+    }
+   ]
+  },
+  {
+   "clube": "RB Bragantino",
+   "fonte": "IMG_0479 (cartas de jogador)",
+   "times": null,
+   "jogadores": [
+    {
+     "nome": "Tiago Volpi",
+     "pos": "GL",
+     "ovr": 76,
+     "foto": "bragantino-tiago-volpi.webp"
+    },
+    {
+     "nome": "Juninho Capixaba",
+     "pos": "LE",
+     "ovr": 75,
+     "foto": "bragantino-juninho-capixaba.webp"
+    },
+    {
+     "nome": "Cleiton",
+     "pos": "GL",
+     "ovr": 74,
+     "foto": "bragantino-cleiton.webp"
+    },
+    {
+     "nome": "Lucas Barbosa",
+     "pos": "PD",
+     "ovr": 74,
+     "foto": "bragantino-lucas-barbosa.webp"
+    },
+    {
+     "nome": "Fernando",
+     "pos": "ATA",
+     "ovr": 74
+    },
+    {
+     "nome": "Vanderlan",
+     "pos": "LE",
+     "ovr": 74
+    },
+    {
+     "nome": "Gustavo Marques",
+     "pos": "ZAG",
+     "ovr": 73
+    },
+    {
+     "nome": "Eduardo Sasha",
+     "pos": "ATA",
+     "ovr": 73
+    },
+    {
+     "nome": "Alix",
+     "pos": "ZAG",
+     "ovr": 73
+    },
+    {
+     "nome": "Isidro Pitta",
+     "pos": "ATA",
+     "ovr": 73
+    },
+    {
+     "nome": "Matheus Fernandes",
+     "pos": "VOL",
+     "ovr": 73
+    },
+    {
+     "nome": "Agustín Sant'Anna",
+     "pos": "LD",
+     "ovr": 73
+    }
+   ]
+  },
+  {
+   "clube": "Fortaleza",
+   "fonte": "IMG_0482 (cartas de jogador)",
+   "times": null,
+   "jogadores": [
+    {
+     "nome": "Chico",
+     "pos": "ATA",
+     "ovr": 70,
+     "foto": "fortaleza-chico.webp"
+    },
+    {
+     "nome": "Ismaïla",
+     "pos": "VOL",
+     "ovr": 70
+    },
+    {
+     "nome": "Bastos",
+     "pos": "ZAG",
+     "ovr": 70
+    },
+    {
+     "nome": "João Ricardo",
+     "pos": "GL",
+     "ovr": 69
+    },
+    {
+     "nome": "Tomás Cardona",
+     "pos": "ZAG",
+     "ovr": 69
+    },
+    {
+     "nome": "Vitinho",
+     "pos": "PD",
+     "ovr": 69
+    },
+    {
+     "nome": "Luiz Fernando",
+     "pos": "PD",
+     "ovr": 69
+    },
+    {
+     "nome": "Gabriel Fuentes",
+     "pos": "LE",
+     "ovr": 69
+    },
+    {
+     "nome": "Lucas Sasha",
+     "pos": "MC",
+     "ovr": 69
+    },
+    {
+     "nome": "Pedro Henrique",
+     "pos": "ME",
+     "ovr": 69
+    }
+   ]
+  },
+  {
+   "clube": "Remo",
+   "fonte": "IMG_0485 (cartas de jogador)",
+   "times": null,
+   "jogadores": [
+    {
+     "nome": "Marllon",
+     "pos": "ZAG",
+     "ovr": 73,
+     "foto": "remo-marllon.webp"
+    },
+    {
+     "nome": "Zé Welison",
+     "pos": "VOL",
+     "ovr": 72
+    },
+    {
+     "nome": "Zé Ivaldo",
+     "pos": "ZAG",
+     "ovr": 72
+    },
+    {
+     "nome": "Vitor Bueno",
+     "pos": "MD",
+     "ovr": 72
+    },
+    {
+     "nome": "Yago Pikachu",
+     "pos": "MD",
+     "ovr": 72
+    },
+    {
+     "nome": "Patrick",
+     "pos": "MEI",
+     "ovr": 71
+    },
+    {
+     "nome": "Zé Ricardo",
+     "pos": "VOL",
+     "ovr": 71
+    },
+    {
+     "nome": "Duplexe Tchamba",
+     "pos": "ZAG",
+     "ovr": 71
+    },
+    {
+     "nome": "Antonio Galeano",
+     "pos": "MD",
+     "ovr": 71
+    },
+    {
+     "nome": "João Lucas",
+     "pos": "LD",
+     "ovr": 71
+    },
+    {
+     "nome": "Leonel Picco",
+     "pos": "VOL",
+     "ovr": 71
+    },
+    {
+     "nome": "Marcelo Rangel",
+     "pos": "GL",
+     "ovr": 70
+    }
+   ]
+  },
+  {
+   "clube": "Sport",
+   "fonte": "IMG_0486 (cartas de jogador)",
+   "times": null,
+   "jogadores": [
+    {
+     "nome": "Chrystian Barletta",
+     "pos": "PD",
+     "ovr": 70,
+     "foto": "sport-chrystian-barletta.webp"
+    },
+    {
+     "nome": "Pedro Perotti",
+     "pos": "ATA",
+     "ovr": 69
+    },
+    {
+     "nome": "Patrick de Paula",
+     "pos": "VOL",
+     "ovr": 69
+    },
+    {
+     "nome": "Fernando Sobral",
+     "pos": "MC",
+     "ovr": 69
+    },
+    {
+     "nome": "Clayson",
+     "pos": "PD",
+     "ovr": 69
+    },
+    {
+     "nome": "Diego Hernández",
+     "pos": "PD",
+     "ovr": 68
+    },
+    {
+     "nome": "Carlos De Pena",
+     "pos": "ME",
+     "ovr": 68
+    },
+    {
+     "nome": "Willian Oliveira",
+     "pos": "VOL",
+     "ovr": 68
+    },
+    {
+     "nome": "Claudinho",
+     "pos": "LD",
+     "ovr": 68
+    },
+    {
+     "nome": "Brenno",
+     "pos": "GL",
+     "ovr": 68
+    },
+    {
+     "nome": "Juan Alano",
+     "pos": "MD",
+     "ovr": 68
+    }
+   ]
+  },
+  {
+   "clube": "Juventude",
+   "fonte": "IMG_0481 (cartas de jogador)",
+   "times": null,
+   "jogadores": [
+    {
+     "nome": "Jandrei",
+     "pos": "GL",
+     "ovr": 69
+    },
+    {
+     "nome": "Rodrigo Sam",
+     "pos": "ZAG",
+     "ovr": 68
+    },
+    {
+     "nome": "Diogo Barbosa",
+     "pos": "LE",
+     "ovr": 68
+    },
+    {
+     "nome": "Manuel Castro",
+     "pos": "MD",
+     "ovr": 68
+    },
+    {
+     "nome": "Alan Ruschel",
+     "pos": "LE",
+     "ovr": 68
+    },
+    {
+     "nome": "Alan Kardec",
+     "pos": "ATA",
+     "ovr": 68
+    },
+    {
+     "nome": "Lucas Mineiro",
+     "pos": "MC",
+     "ovr": 67
+    },
+    {
+     "nome": "Fábio Lima",
+     "pos": "ME",
+     "ovr": 67
+    },
+    {
+     "nome": "Alisson Safira",
+     "pos": "ATA",
+     "ovr": 67
+    },
+    {
+     "nome": "Nathan Santos",
+     "pos": "LD",
+     "ovr": 67
+    },
+    {
+     "nome": "Patryck",
+     "pos": "LE",
+     "ovr": 67
+    }
+   ]
+  }
+ ]
+}

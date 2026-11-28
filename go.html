@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Pro Patch BR</title>
+<style>body{margin:0;background:#06080b;color:#93a0b2;font:14px system-ui;display:grid;place-items:center;height:100vh}</style>
+<script>
+/* Link único dos anúncios: sorteia a página (50/50) e mantém a mesma para quem voltar.
+   Para mudar o teste, edite VARIANTES (peso = chance). Tudo o que vier na URL (utm, fbclid, time) é repassado. */
+var VARIANTES = [ {id:'P1', url:'index.html', peso:50}, {id:'QUIZ', url:'quiz.html', peso:50} ];
+(function(){
+  var esc; try { esc = localStorage.getItem('pp_var'); } catch(e) {}
+  var v = VARIANTES.filter(function(x){ return x.id === esc; })[0];
+  if (!v) { var t = VARIANTES.reduce(function(s,x){return s+x.peso},0), r = Math.random()*t;
+    for (var i=0;i<VARIANTES.length;i++){ r -= VARIANTES[i].peso; if (r < 0) { v = VARIANTES[i]; break; } }
+    try { localStorage.setItem('pp_var', v.id); } catch(e) {} }
+  var q = new URLSearchParams(location.search); q.set('v', v.id);
+  location.replace(v.url + '?' + q.toString() + location.hash);
+})();
+</script></head><body>Carregando…</body></html>
