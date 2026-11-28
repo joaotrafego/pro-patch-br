@@ -1,5 +1,5 @@
 /* Pro Patch BR — configuração comum da página e do quiz. Troque aqui e vale para os dois. */
-var WHATS = '5500000000000'; // TROCAR pelo número do WhatsApp (55 + DDD + número)
+var WHATS = '5521982573225'; // WhatsApp ligado à Página Pro Patch BR no Gerenciador (confirmar)
 /* ===================== PREÇOS (R$, no Pix) =====================
    base = preço do pacote Básico. "patch" = já tem o jogo · "combo" = patch + jogo, tudo pronto.
    CONFIRMAR: custo de cada opção e se existe "patch + jogo" no PC (por ora igual ao PS). */
